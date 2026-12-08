@@ -1,0 +1,3 @@
+# Original SPUDZWARE ambient studies. Replace with your own licensed WAV/OGG assets.
+violet_valley.wav
+quiet_horizon.wav

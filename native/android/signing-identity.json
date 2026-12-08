@@ -1,0 +1,13 @@
+{
+  "platform": "Android",
+  "package_id": "net.spudzware.launcher.mobile",
+  "keystore_name": "quest-debug.keystore",
+  "keystore_library_file_id": "libfile_db864b302e188191afe331fe9a3cf973",
+  "alias": "androiddebugkey",
+  "certificate_sha256": "fbb39f83706149a84e2272dc963dc5a97cf43b0883d5a8b5d98798cf3b96a5f0",
+  "effective_from_version_code": 4019,
+  "policy": "User explicitly selected the supplied existing mobile/Quest key for Android fresh installs too. Reuse this exact key for future Android releases. This does not update Android apps signed with the archived certificate.",
+  "archived_certificate_sha256": "01d2e9c7eebf1b0f216b6e57c8aeacc5bb161b6d83b7a6410e600a0881937a02",
+  "archived_certificate_matches": false,
+  "configuration": "Use native/release-signing.gradle SPUDZWARE_ANDROID_* inputs. Set CERT_SHA256 to certificate_sha256. Keep private keystore/passwords outside source."
+}

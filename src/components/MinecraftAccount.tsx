@@ -1,0 +1,18 @@
+import {Check,ShieldCheck,UserRound,ArrowRight,CircleAlert} from 'lucide-react';import {useEffect,useState} from 'react';
+import type {Account} from '../lib/types';import {accountReady,displayUuid,profileValid,authProblem,microsoftConnected,minecraftProfileId} from '../lib/account-state';
+import {api,errorMessage} from '../lib/api';import {AccountAvatar} from './AccountAvatar';import {Button} from './ui';
+export function MinecraftAccount({account,onConnect,compact=false}:{account?:Account|null;onConnect?:()=>void;compact?:boolean}){
+ const [checking,setChecking]=useState(false),[latest,setLatest]=useState<Account|null>(null),[error,setError]=useState('');const current=latest??account;
+ useEffect(()=>setLatest(null),[account?.id,account?.java_owned,account?.expires_at]);
+ const valid=profileValid(current),ready=accountReady(current),connected=microsoftConnected(current),owned=current?.java_owned!==false&&valid;
+ async function recheck(){if(!current)return;setChecking(true);setError('');try{setLatest(await api<Account>('account_refresh',{id:current.id}));}catch(e){setError(authProblem(errorMessage(e)).detail);}finally{setChecking(false);}}
+ return <section className={`minecraft-confirmation ${compact?'compact':''} ${ready?'verified':''}`} aria-label="Minecraft Java account"><div className="confirmation-top"><span className="eyebrow">MICROSOFT / MINECRAFT</span><span className={`quality-badge ${ready?'good':''}`}>{ready?<Check size={13}/>:<CircleAlert size={13}/>}{owned?'Java owned':connected?'Java not owned':'Not connected'}</span></div>
+ <div className="confirmation-identity"><div className="profile-monogram" aria-hidden="true">{current?<AccountAvatar account={current}/>:<UserRound size={25}/>}</div><div><h3>{current?.username??'Connect your Microsoft account'}</h3><p>{ready?'Minecraft Java Edition · verified':connected?'Microsoft account connected':valid?'Your profile is saved. Refresh your session before play.':'Sign in with Microsoft.'}</p></div></div>
+ {!compact&&valid&&current&&<div className="profile-uuid"><span>MINECRAFT UUID</span><code>{displayUuid(minecraftProfileId(current)!)}</code></div>}
+ {!compact&&<div className="connection-checks"><div><span>Microsoft account</span><strong>{connected?'Connected':'Sign-in required'}</strong></div><div><span>Minecraft Java</span><strong>{owned?<><ShieldCheck size={15}/>Owned</>:connected?'Not owned':'Not verified'}</strong></div></div>}
+ {connected&&!owned&&<>{error&&<p role="alert">{error}</p>}<p>Minecraft: Java Edition ownership is required to play. You can stay signed in, browse content and manage your instances.</p><Button busy={checking} onClick={()=>void recheck()}>Check ownership again</Button><Button onClick={()=>void api('open_url',{url:'https://www.minecraft.net/'}).catch(()=>{})}>Get / learn about Minecraft</Button></>}
+ {onConnect&&!connected&&<Button variant="primary" onClick={onConnect}>Connect Microsoft<ArrowRight size={16}/></Button>}
+ {ready&&!compact&&<div className="confirmation-ready"><ShieldCheck size={17}/>Account ready to play</div>}
+ </section>;
+}
+export function AuthStages({stage}:{stage:string}){const labels=['Microsoft','Xbox Live','XSTS','Minecraft Services','Java ownership','Minecraft profile'];const lower=stage.toLowerCase();const index=/^verifying xbox/.test(lower)?1:/saving|verified account|credential store/.test(lower)?6:/profile/.test(lower)?5:/ownership|entitlement/.test(lower)?4:/minecraft services/.test(lower)?3:/security|xsts/.test(lower)?2:/xbox/.test(lower)?1:0;return <ol className="auth-stages" aria-label="Minecraft verification progress">{labels.map((label,i)=><li key={label} className={i<index?'complete':i===index?'current':'pending'}><span>{i<index?<Check size={13}/>:i+1}</span>{label}</li>)}</ol>;}

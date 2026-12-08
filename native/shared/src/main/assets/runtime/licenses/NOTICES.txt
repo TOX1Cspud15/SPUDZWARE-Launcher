@@ -1,0 +1,28 @@
+SPUDZWARE Minecraft Runtime 4010 — bundled runtime components
+
+PojavLauncher native JLI/GLFW/EGL bridge: LGPL-3.0, with Oracle-derived
+jre_launcher.c under GPL-2.0 + Classpath Exception. JNI source revision
+b12ad048157b3aa255d078c235dd4571e1900309. Original headers retained.
+SPUDZWARE changes dated 2026-10-10: public JNI input registration, safe buffers,
+redacted Java-side stdio, bounded own-process exits, EGL frame notification and
+original Quest VM/Activity/EGL VLoader glue. No upstream launcher UI/branding.
+Selected native LWJGL/Freetype/JNA binaries and Java LWJGL bridge come from the
+Gladiolus APK SHA-256 cc8479e1600e3a094d2184bbb88b19809ce41a0f8f7882aefd4527c9d032fc56.
+LWJGL: BSD-3-Clause, PojavLauncherTeam/lwjgl3 source reference
+39272d4d0ca119379024e3ca7207699fd3fce237. Native GLFW provider: Pojav LGPL-3.
+MobileGlues 2.0.0: LGPL-2.1; plugin APK SHA-256
+a7e1eb29731fdece7ab3af7fb00692b856f1808a7544436e7b3eb6c08355581a.
+Core source fbc4e412e353302607ba36489b2dd573b5becb25 and all active submodule
+archives are included for relinking. These upstream binaries were not rebuilt
+here. OpenAL Soft 1.23.1: LGPL-2.0, complete source included, OpenSL ES build.
+JNA 5.13.0: Apache-2.0 option, libffi MIT; Java jar has no desktop natives.
+Freetype: FreeType License option. ByteHook 1.0.10: MIT.
+Quest OpenXR Android Loader 1.1.53: Apache-2.0, official Khronos AAR.
+Android OpenJDK Java 8/17/21/25 are downloaded with pinned SHA-256;
+GPL-2.0 + Classpath Exception. JRE archive legal files are retained.
+Quest Vivecraft OpenXR builds: QuestCraftPlusPlus/VivecraftMod, LGPL-3.0;
+downloaded per-instance with pins in quest-vr-profiles.json.
+No Minecraft client/assets, Java runtime, LTW/PolyForm Shield or upstream
+launcher branding is bundled in these APKs. Corresponding JNI/OpenAL and
+MobileGlues source/relink inputs, licenses and exact upstream links are in the
+complete source. See native/third-party/runtime/README.md.

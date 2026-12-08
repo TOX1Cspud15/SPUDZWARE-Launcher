@@ -1,0 +1,86 @@
+// App-only SDL Java overlay. Original shared assets and Quest output are preserved.
+configurations { phoneSdlContextTool }
+dependencies { phoneSdlContextTool 'org.ow2.asm:asm-tree:9.9' }
+
+def repository = rootProject.projectDir.parentFile
+def generated = layout.buildDirectory.dir('generated/phone-sdl-context/assets')
+def compilePatch = tasks.register('compilePhoneSdlContextPatch', JavaCompile) {
+    source new File(repository, 'scripts/quest-sdl4088/QuestSdlContextPatch.java')
+    source new File(repository, 'scripts/mobile-touch4031/PhoneTouchAssetPatch.java')
+    source new File(repository, 'scripts/mobile-versions4036/PhoneVersionBridgePatch.java')
+    source new File(repository, 'scripts/openal-events4092/OpenAlEventsPatch.java')
+    classpath = configurations.phoneSdlContextTool
+    destinationDirectory.set(layout.buildDirectory.dir('tools/phone-sdl-context'))
+    sourceCompatibility = '17'; targetCompatibility = '17'
+}
+def compileTouchContext = tasks.register('compilePhoneTouchContext', JavaCompile) {
+    source new File(repository, 'scripts/mobile-touch4031/PhoneTouchContext.java')
+    source new File(repository, 'scripts/mobile-touch4031/PhoneTouchActions.java')
+    classpath = files(new File(repository, 'native/shared/src/main/assets/runtime/lwjgl34/android-lwjgl34.jar'))
+    destinationDirectory.set(layout.buildDirectory.dir('tools/phone-touch-context'))
+    options.release.set(8); options.encoding='UTF-8'
+}
+
+def patchAssets = tasks.register('preparePhoneSdlContextAssets', JavaExec) {
+    dependsOn compilePatch, compileTouchContext
+    classpath = files(compilePatch.flatMap { it.destinationDirectory }) + configurations.phoneSdlContextTool
+    mainClass.set('QuestSdlContextPatch')
+    args repository.absolutePath, generated.get().asFile.absolutePath, 'phone'
+    inputs.file(new File(repository, 'native/shared/src/main/assets/runtime/lwjgl34/android-lwjgl34.jar'))
+    inputs.file(new File(repository, 'native/shared/src/main/assets/spudzware-runtime.json'))
+    inputs.file(new File(repository, 'scripts/quest-sdl4088/QuestSdlContextPatch.java'))
+    inputs.file(new File(repository, 'scripts/mobile-shader4028/provider.json'))
+    inputs.dir(new File(repository, 'Build/mobile-shader4028/provider'))
+    doLast {
+        def providerDir = new File(repository, 'Build/mobile-shader4028/provider')
+        def pin = new groovy.json.JsonSlurper().parse(new File(repository, 'scripts/mobile-shader4028/provider.json'))
+        def library = new File(providerDir, 'libmobileglues.so')
+        if (!library.isFile() || library.length() != pin.size || java.security.MessageDigest.getInstance('SHA-256').digest(library.bytes).encodeHex().toString() != pin.checksum) throw new GradleException('Phone shader provider does not match reviewed pin')
+        def manifestFile = new File(generated.get().asFile, 'spudzware-runtime.json')
+        def manifest = new groovy.json.JsonSlurper().parse(manifestFile)
+        manifest.phone = [sdlShaderCompilerFix:pin]
+        manifestFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)), 'UTF-8')
+        copy { from providerDir; into new File(generated.get().asFile, 'runtime/phone-sdl-mobileglues') }
+    }
+    inputs.file(new File(repository,'scripts/mobile-touch4031/PhoneTouchContext.java'))
+    inputs.file(new File(repository,'scripts/mobile-touch4031/PhoneTouchActions.java'))
+    inputs.file(new File(repository,'scripts/mobile-touch4031/PhoneTouchAssetPatch.java'))
+    inputs.file(new File(repository,'scripts/mobile-versions4036/PhoneVersionBridgePatch.java'))
+    inputs.file(new File(repository,'scripts/openal-events4092/OpenAlEventsPatch.java'))
+    inputs.file(new File(repository,'native/shared/src/main/assets/runtime/jna-platform-5.13.0.jar'))
+    inputs.file(new File(repository,'native/shared/src/main/assets/runtime/lwjgl-glfw-classes.jar'))
+    doLast {
+        javaexec {
+            classpath = files(compilePatch.get().destinationDirectory) + configurations.phoneSdlContextTool
+            mainClass.set('PhoneTouchAssetPatch')
+            args repository.absolutePath, generated.get().asFile.absolutePath, compileTouchContext.get().destinationDirectory.get().asFile.absolutePath
+            maxHeapSize='128m'
+        }
+        def manifestFile = new File(generated.get().asFile, 'spudzware-runtime.json')
+        def manifest = new groovy.json.JsonSlurper().parse(manifestFile)
+        def mappings = manifest.questJavaAssets.find { it.asset == 'runtime/jna-platform-5.13.0.jar' }
+        if (!mappings || mappings.checksum != '474d7b88f6e97009b6ec1d98c3024dd95c23187c65dabfbc35331bcac3d173dd') throw new GradleException('Reviewed Android JNA platform mappings missing')
+        manifest.phoneJavaAssets = [mappings]
+        def generation = manifest.nativeGenerations.ANDROID_LWJGL34
+        def base = new File(generated.get().asFile, 'runtime/lwjgl34/android-lwjgl34.jar')
+        generation.javaAssetsByMinecraft = [:]
+        ['26.2','26.1.2','26.1.1','26.1'].each { minecraft ->
+            def assetPath = 'runtime/lwjgl34/compat/phone-'+minecraft+'-input.jar'
+            def target = new File(generated.get().asFile, assetPath)
+            javaexec {
+                classpath = files(compilePatch.get().destinationDirectory) + configurations.phoneSdlContextTool
+                mainClass.set('PhoneVersionBridgePatch')
+                args base.absolutePath, target.absolutePath, (minecraft=='26.2'?'26.2':'26.1')
+                maxHeapSize='128m'
+            }
+            def pin = java.security.MessageDigest.getInstance('SHA-256').digest(target.bytes).encodeHex().toString()
+            generation.javaAssetsByMinecraft[minecraft] = [[asset:assetPath,checksum:pin,size:target.length(),
+                replacesAsset:'runtime/lwjgl34/android-lwjgl34.jar',minecraftVersion:minecraft,windowSystem:'GLFW']]
+        }
+        manifestFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(manifest)), 'UTF-8')
+    }
+    outputs.dir(generated)
+    maxHeapSize = '128m'
+}
+android.sourceSets.main.assets.srcDir(generated)
+tasks.named('preBuild').configure { dependsOn patchAssets }

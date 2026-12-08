@@ -1,0 +1,17 @@
+// Keep every accepted game library byte-for-byte. Replace only the launcher home.
+apply from: file('D:/SPUDZWARE/New/scripts/loader-readiness/native-staging.gradle')
+gradle.beforeProject { p ->
+    p.tasks.configureEach { t ->
+        if(p.name=='quest' && ['mergeReleaseNativeLibs','stripReleaseDebugSymbols'].contains(t.name)) {
+            def home=file('D:/SPUDZWARE/New/Build/time4102/native/libspudzware_quest.so')
+            t.inputs.file(home)
+            t.doLast {
+                assert home.isFile()
+                def stage=t.name=='mergeReleaseNativeLibs'?'merged_native_libs':'stripped_native_libs'
+                def output=new File(p.layout.buildDirectory.get().asFile,"intermediates/${stage}/release/${t.name}/out/lib/arm64-v8a")
+                assert output.canonicalPath.startsWith('D:\\SPUDZWARE\\New\\Build\\loader-readiness\\')
+                p.copy { from home; into output }
+            }
+        }
+    }
+}

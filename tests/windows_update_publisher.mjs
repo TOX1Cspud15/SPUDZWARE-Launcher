@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {verifyWindowsRelease} from '../scripts/verify_windows_update.mjs';
+const {publicKey,privateKey}=crypto.generateKeyPairSync('ed25519'),id=crypto.randomBytes(8);
+const key=Buffer.from('untrusted comment: ephemeral test key\n'+Buffer.concat([Buffer.from('Ed'),id,publicKey.export({format:'der',type:'spki'}).subarray(-32)]).toString('base64')).toString('base64');
+const bytes=Buffer.from('MZ-private-test-fixture-only');
+function sign(version,body=bytes) {
+  const sig=crypto.sign(null,crypto.createHash('blake2b512').update(body).digest(),privateKey);
+  const comment='timestamp:1\tfile:setup.exe\tversion:'+version;
+  return Buffer.from('untrusted comment: test\n'+Buffer.concat([Buffer.from('ED'),id,sig]).toString('base64')+'\ntrusted comment: '+comment+'\n'+crypto.sign(null,Buffer.concat([sig,Buffer.from(comment)]),privateKey).toString('base64')).toString('base64');
+}
+const signature=sign('0.4.10');
+assert.equal(verifyWindowsRelease(bytes,signature,key,'0.4.10').signatureVerified,true);
+assert.throws(()=>verifyWindowsRelease(bytes,signature,key,'0.4.11'),/exact announced/);
+assert.throws(()=>verifyWindowsRelease(Buffer.from('MZ-tampered'),signature,key,'0.4.10'),/verification/);
+assert.throws(()=>verifyWindowsRelease(bytes,'',key,'0.4.10'));
+assert.throws(()=>verifyWindowsRelease(Buffer.from('not an installer'),signature,key,'0.4.10'),/setup EXE/);
+const manager=await readFile(new URL('../serverpc/updater/publisher/SPUDZWARE-Release-Manager.ps1',import.meta.url),'utf8');
+assert(manager.indexOf('VerifyWindowsBuild\n    $hash')>=0&&manager.indexOf('VerifyWindowsBuild\n    $hash')<manager.indexOf('Invoke-PublisherHttpRequest -Method PUT'));
+assert(manager.includes('VerifyWindowsBuild\n    $payload=Target'));
+const transport=await readFile(new URL('../serverpc/updater/publisher/Publisher-Http.ps1',import.meta.url),'utf8');
+assert(transport.includes('$handler.AllowAutoRedirect=$false'));
+assert(manager.indexOf("$access=Invoke-PublisherHttpRequest -Method GET -Uri (Endpoint 'status')")<manager.indexOf('Invoke-PublisherHttpRequest -Method PUT'));
+assert(manager.includes('Make '));
+assert(!manager.includes('TAURI_SIGNING_PRIVATE_KEY_PASSWORD'));
+const signer=await readFile(new URL('../scripts/Sign-Windows-Update.ps1',import.meta.url),'utf8');
+assert(signer.includes('-AsSecureString')&&signer.includes('ZeroFreeBSTR')&&signer.includes('--app-version'));
+assert(!signer.includes('Invoke-RestMethod'));
+console.log('11 Windows publisher checks PASS: valid signature/version, rejection of tampering/mismatch/unsigned/wrong file, verification before upload/publish, redirects refused, explicit publication and private password cleanup.');

@@ -1,0 +1,34 @@
+// Reuse the publisher's existing identity. Never create or fall back to a debug key.
+def prefix = project.name == 'quest' ? 'SPUDZWARE_QUEST_' : 'SPUDZWARE_ANDROID_'
+def value = { suffix -> providers.environmentVariable(prefix + suffix).orNull }
+def release = android.buildTypes.getByName('release')
+if (release.signingConfig == null && value('KEYSTORE')) {
+    ['KEYSTORE_PASSWORD', 'KEY_ALIAS', 'KEY_PASSWORD', 'CERT_SHA256'].each { suffix ->
+        if (!value(suffix)) throw new GradleException(prefix + suffix + ' is required to use the existing release identity securely.')
+    }
+    def store = file(value('KEYSTORE'))
+    if (!store.isFile()) throw new GradleException('The configured original release keystore is unavailable.')
+    def keyStore = java.security.KeyStore.getInstance(store.name.toLowerCase().endsWith('.p12') ? 'PKCS12' : 'JKS')
+    store.withInputStream { input -> keyStore.load(input, value('KEYSTORE_PASSWORD').toCharArray()) }
+    def certificate = keyStore.getCertificate(value('KEY_ALIAS'))
+    if (certificate == null) throw new GradleException('The original release signing alias is unavailable.')
+    def actual = java.security.MessageDigest.getInstance('SHA-256').digest(certificate.encoded).encodeHex().toString()
+    def expected = value('CERT_SHA256').replaceAll('[ :]', '').toLowerCase()
+    if (!(expected ==~ /[a-f0-9]{64}/) || actual != expected) throw new GradleException('Release signing certificate continuity check failed; package identity and device data were not changed.')
+    android.signingConfigs.create('existingPublisherRelease') {
+        storeFile store
+        storePassword value('KEYSTORE_PASSWORD')
+        keyAlias value('KEY_ALIAS')
+        keyPassword value('KEY_PASSWORD')
+        enableV1Signing true
+        enableV2Signing true
+        enableV3Signing true
+    }
+    release.signingConfig = android.signingConfigs.getByName('existingPublisherRelease')
+}
+gradle.taskGraph.whenReady { graph ->
+    def requested = ['assembleRelease', 'bundleRelease', 'packageRelease', 'signReleaseBundle'].any { name -> graph.hasTask(project.path + ':' + name) }
+    if (requested && release.signingConfig == null && providers.gradleProperty('spudzwareUnsignedValidation').orNull != 'true') {
+        throw new GradleException('UNSIGNED / SIGNING BLOCKED: the original ' + project.name + ' signing identity is unavailable. Configure the existing publisher keystore, passwords, alias and certificate SHA-256 through the secure build environment. An explicitly opted-in spudzwareUnsignedValidation=true build is for inspection only and cannot be installed normally.')
+    }
+}

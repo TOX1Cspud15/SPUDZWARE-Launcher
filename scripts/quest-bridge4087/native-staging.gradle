@@ -1,0 +1,35 @@
+// Freeze17 accepted4086 libraries and the checked, rebuilt JNI input bridge only.
+def buildRoot = new File('D:/SPUDZWARE/New/Build/bridge4087')
+def frozen = new File(buildRoot, 'frozen-libs')
+gradle.beforeProject { p ->
+    p.layout.buildDirectory.set(new File(buildRoot,p.name))
+
+    p.tasks.configureEach { t ->
+        if (t.name.startsWith('configureCMake') || t.name.startsWith('buildCMake') || t.name.startsWith('externalNativeBuild')) t.enabled=false
+        if (p.name=='quest' && ['mergeReleaseNativeLibs','stripReleaseDebugSymbols'].contains(t.name)) {
+            t.inputs.dir(frozen)
+            t.doLast {
+                def stage=t.name=='mergeReleaseNativeLibs'?'merged_native_libs':'stripped_native_libs'
+                def out=new File(p.layout.buildDirectory.get().asFile,"intermediates/${stage}/release/${t.name}/out/lib")
+                assert out.canonicalPath.startsWith(buildRoot.canonicalPath+File.separator)
+                assert frozen.isDirectory()
+                def expected=[] as Set
+                frozen.eachFileRecurse(groovy.io.FileType.FILES) { f -> expected.add(frozen.toPath().relativize(f.toPath()).toString()) }
+                if(out.isDirectory()) out.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+                    if(!expected.contains(out.toPath().relativize(f.toPath()).toString())) f.delete()
+                }
+                p.copy { from frozen; into out }
+            }
+        }
+    }
+}
+
+gradle.projectsEvaluated {
+    allprojects { tasks.withType(Test).configureEach { maxHeapSize='384m'; maxParallelForks=1; forkEvery=1 } }
+    def q=gradle.rootProject.project(':quest')
+    q.tasks.withType(Test).configureEach {
+        systemProperty 'spudzware.visual.baseline.classes', 'D:/SPUDZWARE/New/Build/release4082/original4065-classes'
+        systemProperty 'spudzware.visual.current.classes',new File(buildRoot,'quest/intermediates/javac/release/compileReleaseJavaWithJavac/classes').absolutePath
+        systemProperty 'spudzware.visual.shared.classes',new File(buildRoot,'shared/intermediates/javac/release/compileReleaseJavaWithJavac/classes').absolutePath
+    }
+}

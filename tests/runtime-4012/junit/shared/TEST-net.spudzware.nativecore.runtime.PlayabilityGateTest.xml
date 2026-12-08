@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.nativecore.runtime.PlayabilityGateTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-11T09:30:23" hostname="c875b1589e40" time="0.048">
+  <properties/>
+  <testcase name="existingPackMustMatchExactLoaderVersion" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.004"/>
+  <testcase name="performanceChangeKeepsUserKeyBindingsAndCustomOptions" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.001"/>
+  <testcase name="completePackagedQuestRecipePassesWithoutBecomingVerified" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.017"/>
+  <testcase name="newestBetaNeverOverridesStableDefault" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.001"/>
+  <testcase name="newerLwjglDoesNotReuseOldQuestBridge" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.005"/>
+  <testcase name="flatMirrorAndPartialTrackingNeverCertifyVr" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.001"/>
+  <testcase name="crashEvidenceNeverCertifiesVr" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.0"/>
+  <testcase name="packArchiveSelectionRejectsUnrelatedPrimaryJar" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.0"/>
+  <testcase name="experimentalProfilesAreNotAutomaticFallbacks" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.003"/>
+  <testcase name="olderQuestPresetsUseSmallerRenderBudget" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.0"/>
+  <testcase name="prereleasesRequireExplicitOptIn" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.0"/>
+  <testcase name="wrongJavaPinVersionAndBindingsAreRejected" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.01"/>
+  <testcase name="missingOpenxrMonitorCannotBeAccepted" classname="net.spudzware.nativecore.runtime.PlayabilityGateTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

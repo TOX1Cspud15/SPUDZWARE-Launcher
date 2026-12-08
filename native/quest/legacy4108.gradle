@@ -1,0 +1,32 @@
+// Extra exact Java contracts for the source-built older components only.
+// All native libraries and existing Java asset selections remain unchanged.
+def reviewedContracts=file('runtime/legacy4108-contracts.json')
+tasks.named('prepareQuestSdlContextAssets').configure {
+    inputs.file(reviewedContracts)
+    inputs.file(file('legacy4108.gradle'))
+    doLast {
+        def additions=new groovy.json.JsonSlurper().parse(reviewedContracts)
+        def target=layout.buildDirectory.file('generated/quest-sdl-context/assets/spudzware-runtime.json').get().asFile
+        def data=new groovy.json.JsonSlurper().parse(target)
+        def baseline=data.quest.adapterContract
+        def knownRoot=data.quest.adapterContracts.find { it.bindingMode=='ROOT_SHADED' && it.bindingClasses.size()==829 }
+        assert knownRoot!=null
+        additions.contracts.each { pin ->
+            if(pin.classes.keySet()!=baseline.classes.keySet() || pin.classes['org/vivecraft/util/VLoader.class']!=baseline.classes['org/vivecraft/util/VLoader.class'])
+                throw new GradleException('Older component changed the reviewed Android loading bridge.')
+            // The inspected upstream difference is Thread.sleep(5000), rather
+            // than2500; see DEVICE_COMPAT_MOBILE_1.21.1.diff. No JNI ABI change.
+            if(!(pin.classes['org/vivecraft/client_vr/provider/openxr/DeviceCompat$Mobile.class'] in [baseline.classes['org/vivecraft/client_vr/provider/openxr/DeviceCompat$Mobile.class'],'0f6517a5f271942c4a082b43e3d4c9a863ccbf6a63e6f22afe653e32b20f042e']))
+                throw new GradleException('Older component has an unreviewed Android adapter class.')
+            if(pin.bindingMode=='ROOT_SHADED') {
+                if(pin.bindingClasses!=knownRoot.bindingClasses)throw new GradleException('Older component changed the OpenXR Java/native ABI.')
+            } else if((pin.bindingMode?:'NESTED_JARS')=='NESTED_JARS') {
+                if(pin.openxrBindingSha256!=baseline.openxrBindingSha256)throw new GradleException('Older component changed the nested OpenXR binding.')
+            } else throw new GradleException('Unknown older component binding mode.')
+            if(!data.quest.adapterContracts.contains(pin))data.quest.adapterContracts.add(pin)
+        }
+        def encoded=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        if(encoded.getBytes('UTF-8').length>1024*1024)throw new GradleException('Quest runtime catalogue exceeds its preserved size limit.')
+        target.setText(encoded,'UTF-8')
+    }
+}

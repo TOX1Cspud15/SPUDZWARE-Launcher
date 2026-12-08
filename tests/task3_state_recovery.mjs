@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {installationSteps,latestInstall,installStatus} from '../src/lib/installation-state.ts';
+const row=(id,status)=>({id,name:id,status,reused:false});
+const task={id:'active',instance_id:'i',action:'instance_install',status:'running',started:2,step:'Complete',steps:['Downloading all files'],installation:{fingerprint:'f',state:'INSTALLING',current:'java',components:[row('minecraft','COMPLETE'),row('java','INSTALLING'),row('validate','QUEUED')],validation_done:0,validation_total:0}};
+const stale={...task,id:'stale',status:'cancelled',started:3,installation:{...task.installation,state:'PAUSED',current:null}};
+assert.equal(latestInstall([stale,task],'i').id,'active');
+assert.equal(installStatus(task),'INSTALLING');
+assert.equal(installationSteps(task,false).find(c=>c.id==='validate').status,'QUEUED');
+assert.equal(installationSteps(task,false).find(c=>c.id==='java').status,'INSTALLING');
+assert.equal(installationSteps({...task,installation:undefined},false).every(c=>c.status==='QUEUED'),true);
+assert.equal(installStatus({...task,installation:{...task.installation,state:'VALIDATING',current:'validate'}}),'VALIDATING');
+assert.equal(installStatus({...task,status:'failed',installation:{...task.installation,state:'REPAIR REQUIRED',current:null}}),'REPAIR REQUIRED');
+assert.equal(installStatus({...task,status:'complete',installation:{...task.installation,state:'READY',current:null}}),'READY');
+console.log('8 production state projection checks PASS. No browser or physical device claim.');

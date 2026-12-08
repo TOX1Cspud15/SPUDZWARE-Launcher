@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.nativecore.QuestRuntimePolicyTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-10-10T18:52:51" hostname="e85a29b33601" time="0.012">
+  <properties/>
+  <testcase name="autoCannotChooseExperimentalAndManualKeepsModsAndComfort" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.0"/>
+  <testcase name="wrongArchitectureAndExpiredValidationBudgetFail" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.002"/>
+  <testcase name="overallReadyNeedsEveryRealStage" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.0"/>
+  <testcase name="failedNewProfileDoesNotDisplaceKnownGood" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.0"/>
+  <testcase name="archiveTraversalIsRejectedAndWorldIsUntouched" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.005"/>
+  <testcase name="latestUsesOfficialOrderAndOnlyVerified" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.001"/>
+  <testcase name="incompleteClaimCannotBecomeVerified" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.0"/>
+  <testcase name="futureUnsupportedReleaseKeepsPreviousVerifiedStack" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.001"/>
+  <testcase name="manualModeSurvivesRefreshAndRejectsCrossVersionMutation" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.001"/>
+  <testcase name="runtimeUrlsCannotCarryCredentialsOrUseDesktopNativeHosts" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.0"/>
+  <testcase name="missingFeedOrRemovedOldEntryRetainsPinnedFallback" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.0"/>
+  <testcase name="modCountDoesNotInventPackContents" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.0"/>
+  <testcase name="downloadReviewCannotCrossInstanceVersionOrLoader" classname="net.spudzware.nativecore.QuestRuntimePolicyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

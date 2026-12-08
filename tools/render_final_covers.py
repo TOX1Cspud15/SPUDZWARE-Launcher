@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Original SPUDZWARE geometric illustrations. No third-party art or logos.
+Run with CairoSVG to reproduce the checked-in SVG/PNG source assets.
+"""
+from pathlib import Path
+import math
+import cairosvg
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'native/shared/src/main/assets/instance-covers'
+THEMES=[('vanilla','Vanilla','#63d9ac'),('fabric','Fabric','#c9b7ff'),('forge','Forge','#ffa66d'),('neoforge','NeoForge','#ffcc79'),('quilt','Quilt','#e9a2e4'),('survival','Survival','#80cbaa'),('creative','Creative','#7dcffd'),('modded','Modded','#bba3ff'),('shaders','Shaders','#96e4d7'),('vr','VR','#bba5ff'),('technical','Technical','#80c9ee')]
+def cube(x,y,z=1,color='#a494f2'):
+ return f'<g transform="translate({x} {y}) scale({z})"><path d="M0 -48 72 -12 0 24 -72 -12Z" fill="{color}"/><path d="M-72 -12 0 24 0 100 -72 64Z" fill="{color}" opacity=".65"/><path d="M0 24 72 -12 72 64 0 100Z" fill="{color}" opacity=".38"/><path d="M-72 -12 0 24 72 -12M0 24V100" fill="none" stroke="#e7e2ff" stroke-opacity=".3" stroke-width="2"/></g>'
+def scene(key,c):
+ if key=='vanilla':return cube(384,225,1.55,c)+''.join(f'<path d="M{x} {y}v-28l9 8 9-8v28" fill="{c}"/>' for x,y in [(292,170),(350,138),(433,159)])
+ if key=='fabric':return '<g transform="translate(384 210) rotate(-20)">'+''.join(f'<path d="M-112 {y}H112" stroke="{c}" stroke-width="18"/>' for y in range(-72,110,30))+''.join(f'<path d="M{x} -94V130" stroke="#4f416f" stroke-width="13" stroke-dasharray="22 20"/>' for x in range(-90,100,30))+'</g>'
+ if key in ['forge','neoforge']:
+  return f'<path d="M266 167H490L445 220H411V265L470 294V319H298V294L357 265V220H304Z" fill="{c}"/><path d="M266 167H490L463 146H291Z" fill="#fff3d4"/><path d="M310 222H357V265L298 294H390V220Z" fill="#56365d" opacity=".55"/>'+(''.join(f'<path d="M{x} {y}l12 -24 9 28 -11 15Z" fill="{c}" opacity=".8"/>' for x,y in [(325,116),(403,100),(465,125)]) if key=='neoforge' else f'<path d="M368 105l38 -22 45 63 -25 15Z" fill="#c3b4ef"/>')
+ if key=='quilt':return '<g transform="translate(384 220) rotate(-12)">'+''.join(f'<rect x="{x}" y="{y}" width="55" height="55" rx="5" fill="{[c,"#9277cc","#f1b8c5","#79bba9"][(i+j)%4]}" stroke="#d5baff" stroke-width="2"/>' for i,x in enumerate(range(-114,90,59)) for j,y in enumerate(range(-114,90,59)))+'</g>'
+ if key=='survival':return cube(384,250,1.25,'#71a5a6')+f'<path d="M278 255 333 180 388 255Z" fill="{c}"/><path d="M348 242 426 131 502 242Z" fill="#b1e7c9"/><path d="M426 131V242H502Z" fill="#6da897"/><path d="M426 131 480 145 468 160 426 154" fill="#ceb3ff"/>'
+ if key=='creative':return cube(330,210,1.1,c)+cube(449,220,.65,'#dbb6fa')+cube(439,115,.37,'#f4d398')+f'<path d="M267 290C220 218 260 103 365 96" stroke="{c}" stroke-width="3" fill="none" opacity=".5"/>'
+ if key=='modded':return cube(340,225,1.1,c)+cube(440,168,.8,'#84cfc9')+cube(460,298,.55,'#e2afcf')+cube(281,116,.35,'#a0b6ed')
+ if key=='shaders':return f'<circle cx="443" cy="155" r="65" fill="{c}" opacity=".9"/><path d="M230 292 354 124 503 292Z" fill="#b0b8ee"/><path d="M354 124 369 292H503Z" fill="#665785"/><path d="M354 124 395 187 372 178 350 196 326 166Z" fill="#e7ecff"/>'+''.join(f'<path d="M{210+i*8} {315+i*15}H{560-i*8}" stroke="{c}" stroke-width="{5-i*.5}" opacity="{.45-i*.05}"/>' for i in range(6))
+ if key=='vr':return f'<g transform="translate(384 209) rotate(-8)"><rect x="-126" y="-55" width="252" height="126" rx="36" fill="{c}"/><rect x="-110" y="-39" width="220" height="93" rx="25" fill="#2e254b"/><path d="M-11 54 0 33 11 54" stroke="{c}" stroke-width="12" fill="none"/><circle cx="-55" cy="8" r="28" fill="#8270c0"/><circle cx="55" cy="8" r="28" fill="#8270c0"/><circle cx="-55" cy="8" r="12" fill="#bfe5e4"/><circle cx="55" cy="8" r="12" fill="#bfe5e4"/></g><path d="M214 288 204 339M558 288 568 339" stroke="#d0bdfc" stroke-width="18" stroke-linecap="round"/><ellipse cx="211" cy="280" rx="25" ry="34" fill="none" stroke="#9e8bdf" stroke-width="9"/><ellipse cx="560" cy="280" rx="25" ry="34" fill="none" stroke="#9e8bdf" stroke-width="9"/>'
+ return ''.join(f'<path d="M{x} {y}H{mid}V{v}H384" stroke="{c}" stroke-width="5" fill="none"/><circle cx="{x}" cy="{y}" r="8" fill="{c}"/>' for x,y,mid,v in [(220,140,300,205),(214,295,280,240),(551,131,475,205),(556,309,495,240)])+f'<rect x="326" y="166" width="116" height="116" rx="18" fill="{c}"/><rect x="345" y="185" width="78" height="78" rx="8" fill="#3c355a"/><path d="M362 211 376 225 362 239M390 240H410" stroke="#d7eaff" stroke-width="7" fill="none"/>'
+for idx,(key,label,c) in enumerate(THEMES):
+ stars=''.join(f'<circle cx="{90+(n*137+idx*21)%590}" cy="{53+(n*61)%280}" r="{1+n%2}" fill="#cfbafc" opacity=".22"/>' for n in range(13))
+ svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="768" height="432" viewBox="0 0 768 432"><defs><radialGradient id="bg" cx="52%" cy="36%" r="80%"><stop stop-color="#40305d"/><stop offset="1" stop-color="#141322"/></radialGradient><radialGradient id="halo"><stop stop-color="{c}" stop-opacity=".18"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient></defs><rect width="768" height="432" fill="url(#bg)"/><ellipse cx="384" cy="215" rx="320" ry="230" fill="url(#halo)"/>{stars}<path d="M0 350 250 276 768 424M0 415 518 276 768 350M384 278V432" fill="none" stroke="#ac94e4" stroke-opacity=".1"/><ellipse cx="384" cy="356" rx="167" ry="21" fill="#100f1e" opacity=".4"/>{scene(key,c)}<path d="M36 37h24v4H36Z" fill="{c}"/><text x="69" y="44" fill="#d4c9e9" font-family="sans-serif" font-size="12" letter-spacing="3">SPUDZWARE</text><text x="38" y="397" fill="#e8e0f5" font-family="sans-serif" font-size="17" font-weight="bold" letter-spacing="4">{label.upper()}</text><text x="683" y="396" fill="{c}" font-family="sans-serif" font-size="13">{idx+1:02}</text></svg>'
+ (OUT/f'{key}.svg').write_text(svg)
+ cairosvg.svg2png(bytestring=svg.encode(),write_to=str(OUT/f'{key}.png'))

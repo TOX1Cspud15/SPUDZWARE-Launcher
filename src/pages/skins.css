@@ -1,0 +1,13 @@
+.skin-layout { display:grid; grid-template-columns:minmax(220px, 300px) minmax(0, 1fr); gap:24px; }
+.skin-preview,.skin-library { min-width:0; }
+.skin-preview { align-self:start; display:grid; justify-items:center; gap:12px; border:1px solid #7757a866; border-radius:18px; padding:24px; background:#191422; }
+.skin-preview canvas { width:min(160px,100%); height:auto; image-rendering:pixelated; background:#100c18; border-radius:8px; }
+.skin-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(105px,1fr)); gap:12px; margin-bottom:24px; }
+.skin-card { min-width:0; min-height:132px; display:grid; justify-items:center; align-content:center; gap:9px; padding:10px; color:inherit; background:#1d1728; border:1px solid #7658a350; border-radius:12px; cursor:pointer; }
+.skin-card:hover,.skin-card:focus-visible,.skin-card[aria-pressed="true"] { border-color:#bc85ff; background:#312045; }
+.skin-card span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.skin-card canvas { width:40px; height:80px; image-rendering:pixelated; }
+.skin-upload { position:relative; }
+.skin-upload:focus-within { outline:2px solid #bc85ff; }
+.skin-upload input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+@media(max-width:820px) { .skin-layout { grid-template-columns:1fr; } }

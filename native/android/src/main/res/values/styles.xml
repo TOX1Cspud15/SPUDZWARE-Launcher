@@ -1,0 +1,26 @@
+<resources>
+    <color name="spudz_black">#0B0912</color>
+    <color name="spudz_violet">#9B63FF</color>
+    <style name="SpudzwareTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:alertDialogTheme">@style/SpudzwareDialog</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/spudz_violet</item>
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:statusBarColor">@color/spudz_black</item>
+        <item name="android:navigationBarColor">@color/spudz_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <style name="SpudzwareDialog" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#BDA0FA</item>
+        <item name="android:colorBackgroundFloating">#181320</item>
+        <item name="android:windowBackground">#181320</item>
+        <item name="android:textColorPrimary">#F2EDF9</item>
+        <item name="android:textColorSecondary">#C1B6CF</item>
+    </style>
+    <!-- Phone starting-window color only; native game SurfaceView and handoff are unchanged. -->
+    <style name="PhoneGameTheme" parent="android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">#171020</item>
+        <item name="android:colorAccent">#C38BFF</item>
+    </style>
+</resources>

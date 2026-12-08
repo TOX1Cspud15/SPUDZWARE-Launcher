@@ -1,0 +1,4 @@
+{
+  "version": "1.1.15",
+  "notes": "Review mod changes and dependencies before installing, restore snapshots from Mods, share your instance setup with step-by-step import instructions, and use clearer crash guidance. Hidden launcher panels pause polling to reduce background work. Export SPUDZWARE .spw setup files with a branded Windows file association and reviewed imports."
+}

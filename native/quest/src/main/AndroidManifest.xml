@@ -1,0 +1,41 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" tools:node="remove" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" tools:node="remove" />
+    <uses-permission android:name="android.permission.BLUETOOTH" tools:node="remove" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" tools:node="remove" />
+    <uses-feature android:name="android.hardware.vr.headtracking" android:version="1" android:required="true" />
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <queries><provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker" /></queries>
+    <application android:name=".QuestApplication" android:label="SPUDZWARE Launcher Meta" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:extractNativeLibs="true" android:allowBackup="false" android:usesCleartextTraffic="false" android:allowNativeHeapPointerTagging="${spudzwareHeapTagging}">
+        <activity android:name="com.discord.socialsdk.AuthenticationActivity" tools:node="remove" />
+        <service android:name="com.discord.socialsdk.ForegroundService" tools:node="remove" />
+        <meta-data android:name="spudzware.quest.nativeDiagnostics" android:value="${spudzwareNativeDiagnostics}" />
+        <meta-data android:name="spudzware.quest.requestedHeapTagging" android:value="${spudzwareHeapTagging}" />
+        <meta-data android:name="spudzware.quest.runtimeHostDefault" android:value="${spudzwareQuestRuntimeHostDefault}" />
+        <meta-data android:name="spudzware.quest.runtimeHostAvailable" android:value="${spudzwareQuestRuntimeHost}" />
+        <activity android:name=".QuestHostRuntimeActivity" android:process="${applicationId}" android:enabled="${spudzwareQuestRuntimeHost}"
+            android:exported="false" android:screenOrientation="landscape" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"
+            android:taskAffinity="${applicationId}" android:launchMode="singleTop" android:allowTaskReparenting="false"
+            android:excludeFromRecents="false" android:noHistory="false" android:finishOnTaskLaunch="false"
+            android:clearTaskOnLaunch="false" android:resizeableActivity="false"
+            android:configChanges="density|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.oculus.intent.category.VR" /></intent-filter>
+        </activity>
+        <provider android:name=".QuestLogsProvider" android:authorities="${applicationId}.logs" android:exported="false" android:grantUriPermissions="true" />
+        <activity android:name="net.spudzware.nativecore.runtime.RuntimeGameActivity" android:exported="false"
+            android:taskAffinity="${applicationId}" android:launchMode="singleTop" android:allowTaskReparenting="false"
+            android:excludeFromRecents="false" android:noHistory="false" android:finishOnTaskLaunch="false"
+            android:clearTaskOnLaunch="false" android:resizeableActivity="false"
+            android:configChanges="density|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            tools:replace="android:configChanges,android:launchMode"><intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.oculus.intent.category.VR" /></intent-filter></activity>
+        <meta-data android:name="com.oculus.supportedDevices" android:value="quest2|questpro|quest3|quest3s" />
+        <meta-data android:name="com.oculus.vr.focusaware" android:value="true" />
+        <activity android:name=".QuestActivity" android:exported="true" android:launchMode="singleTop" android:relinquishTaskIdentity="${spudzwareQuestTaskIdentity}" android:screenOrientation="landscape" android:configChanges="density|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:resizeableActivity="false" android:excludeFromRecents="false">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /><category android:name="com.oculus.intent.category.VR" /></intent-filter>
+        </activity>
+    </application>
+</manifest>

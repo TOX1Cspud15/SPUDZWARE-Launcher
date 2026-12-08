@@ -1,0 +1,29 @@
+// Version-scoped audio adaptation. Existing graphics/JAR/native selection stays intact.
+def repository = rootProject.projectDir.parentFile
+def compileEvents = tasks.register('compileQuestOpenAlEventsPatch', JavaCompile) {
+    source new File(repository,'scripts/openal-events4092/OpenAlEventsPatch.java')
+    classpath = configurations.questSdlContextTool
+    destinationDirectory.set(layout.buildDirectory.dir('tools/quest-openal-events'))
+    sourceCompatibility='17'; targetCompatibility='17'
+}
+tasks.named('prepareQuestSdlContextAssets').configure {
+    dependsOn compileEvents
+    inputs.file(new File(repository,'scripts/openal-events4092/OpenAlEventsPatch.java'))
+    inputs.file(file('openal-events.gradle'))
+    doLast {
+        def assets=layout.buildDirectory.dir('generated/quest-sdl-context/assets').get().asFile
+        javaexec { classpath=files(compileEvents.get().destinationDirectory)+configurations.questSdlContextTool; mainClass.set('OpenAlEventsPatch'); args assets.absolutePath; maxHeapSize='128m' }
+        def pinFile=new File(assets,'quest-openal-events-pin.json')
+        def pin=new groovy.json.JsonSlurper().parse(pinFile)
+        def manifest=new File(assets,'spudzware-runtime.json')
+        def data=new groovy.json.JsonSlurper().parse(manifest)
+        def aliases=['26.1.2':[pin]]
+        // Same GLFW/OpenAL binding family. Keep the tested26.1.2 asset unchanged.
+        ['26.1','26.1.1'].each { mc ->
+            def scoped=new LinkedHashMap(pin);scoped.minecraftVersion=mc;aliases[mc]=[scoped]
+        }
+        data.nativeGenerations.ANDROID_LWJGL34.javaAssetsByMinecraft=aliases
+        manifest.text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        pinFile.delete() // Only the checksum-pinned runtime manifest is packaged.
+    }
+}

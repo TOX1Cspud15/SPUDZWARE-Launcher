@@ -1,0 +1,21 @@
+// Append only a Quest component ABI pin after the existing SDL/audio asset generation.
+// Existing game/native/graphics selections and the phone asset remain untouched.
+def componentContract=file('runtime/legacy-fml-contract.json')
+tasks.named('prepareQuestSdlContextAssets').configure {
+    inputs.file(componentContract)
+    inputs.file(file('legacy-fml.gradle'))
+    doLast {
+        def pin=new groovy.json.JsonSlurper().parse(componentContract)
+        if(pin.bindingMode!='ROOT_SHADED'||pin.bindingClasses.size()!=829)
+            throw new GradleException('Reviewed older FML binding pin is incomplete.')
+        def target=layout.buildDirectory.file('generated/quest-sdl-context/assets/spudzware-runtime.json').get().asFile
+        def data=new groovy.json.JsonSlurper().parse(target)
+        if(pin.classes!=data.quest.adapterContract.classes)
+            throw new GradleException('Older FML Android bridge does not match the preserved runtime.')
+        if(!data.quest.adapterContracts.contains(pin))data.quest.adapterContracts.add(pin)
+        def encoded=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+        if(encoded.getBytes('UTF-8').length>1024*1024)
+            throw new GradleException('Quest runtime catalogue exceeds its preserved size limit.')
+        target.setText(encoded,'UTF-8')
+    }
+}

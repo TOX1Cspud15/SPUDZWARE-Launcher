@@ -1,0 +1,49 @@
+// Preserve every accepted4029 native library. No NDK or renderer rebuild.
+import java.util.zip.ZipFile
+import java.security.MessageDigest
+// Reuse the accepted phone build cache rather than duplicating large assets.
+def buildRoot=new File('D:/SPUDZWARE/New/Build/mobile-hosting4020')
+def baselineApk=new File('D:/SPUDZWARE/New/Output/SPUDZWARE-ANDROID-4029-LANDSCAPE-CONTROLLER-SIGNED.apk')
+def runnerPins=new groovy.json.JsonSlurper().parse(new File('D:/SPUDZWARE/New/Build/mobile-touch4034/HOST_RUNNER_MANIFEST.json'))
+runnerPins.each { abi,pin -> assert MessageDigest.getInstance('SHA-256').digest(new File(pin.path).bytes).encodeHex().toString()==pin.sha256 }
+def digest=MessageDigest.getInstance('SHA-256')
+baselineApk.withInputStream { input -> byte[] bytes=new byte[65536];int n;while((n=input.read(bytes))!=-1)digest.update(bytes,0,n) }
+assert digest.digest().encodeHex().toString()=='935ecaf2a1b50e7f5a28c3b611699ed37e11688eacad129dcbfa1bc840a01290'
+gradle.beforeProject { p ->
+    p.layout.buildDirectory.set(new File(buildRoot,p.name))
+    // Local test candidate only: vital lint's extra asset-bearing AAR exhausted
+    // this drive. Keep compilation/tests/package verification; report lint as
+    // incomplete rather than changing app source or discarding retained builds.
+    p.plugins.withId('com.android.application') {
+        if(p.name=='android')p.android.lint.checkReleaseBuilds=false
+    }
+    p.tasks.configureEach { t ->
+        if(t.name.startsWith('configureCMake')||t.name.startsWith('buildCMake')||t.name.startsWith('externalNativeBuild')||t.name=='buildHostingRunner')t.enabled=false
+        if(p.name=='android'&&['mergeReleaseNativeLibs','stripReleaseDebugSymbols'].contains(t.name)){
+            t.inputs.file(baselineApk)
+            t.inputs.file(new File('D:/SPUDZWARE/New/Build/mobile-touch4034/HOST_RUNNER_MANIFEST.json'))
+            t.inputs.files(runnerPins.values().collect { new File(it.path) })
+            t.doLast {
+                def stage=t.name=='mergeReleaseNativeLibs'?'merged_native_libs':'stripped_native_libs'
+                def out=new File(p.layout.buildDirectory.get().asFile,"intermediates/${stage}/release/${t.name}/out/lib")
+                assert out.canonicalPath.startsWith(buildRoot.canonicalPath+File.separator)
+                int count=0
+                new ZipFile(baselineApk).withCloseable { zip ->
+                    zip.entries().each { entry ->
+                        if(!entry.directory&&entry.name.matches('lib/(arm64-v8a|x86_64)/[A-Za-z0-9_.+-]+\\.so')){
+                            def target=new File(out,entry.name.substring(4))
+                            assert target.canonicalPath.startsWith(out.canonicalPath+File.separator)
+                            target.parentFile.mkdirs()
+                            if(entry.name.endsWith('/libspudzware_java.so')){def abi=entry.name.split('/')[1];assert runnerPins[abi];target.bytes=new File(runnerPins[abi].path).bytes}else{zip.getInputStream(entry).withCloseable { input -> target.withOutputStream { output -> output << input } }}
+                            count++
+                        }
+                    }
+                }
+                assert count==36
+            }
+        }
+    }
+}
+gradle.projectsEvaluated {
+    allprojects { tasks.withType(Test).configureEach { maxHeapSize='384m';maxParallelForks=1;forkEvery=1 } }
+}

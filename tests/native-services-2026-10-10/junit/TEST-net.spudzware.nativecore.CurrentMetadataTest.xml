@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.nativecore.CurrentMetadataTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-10T08:03:40" hostname="7653da270f18" time="0.022">
+  <properties/>
+  <testcase name="futureReleaseIsAutomaticallyListedAndSnapshotsSeparated" classname="net.spudzware.nativecore.CurrentMetadataTest" time="0.002"/>
+  <testcase name="metadataNeverCertifiesMissingQuestGameRuntime" classname="net.spudzware.nativecore.CurrentMetadataTest" time="0.001"/>
+  <testcase name="minecraftIdsRemainSeparateFromProviderIds" classname="net.spudzware.nativecore.CurrentMetadataTest" time="0.002"/>
+  <testcase name="malformedOrDuplicateFeedIsRejected" classname="net.spudzware.nativecore.CurrentMetadataTest" time="0.002"/>
+  <testcase name="staleCacheRemainsAvailableAfterFreshnessExpires" classname="net.spudzware.nativecore.CurrentMetadataTest" time="0.014"/>
+  <testcase name="untrustedVersionEndpointIsRejected" classname="net.spudzware.nativecore.CurrentMetadataTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,72 @@
+plugins { id 'com.android.application' }
+def visualTests = providers.gradleProperty('spudzwareVisualTests').orNull == 'true'
+def nativeDiagnostics = providers.gradleProperty('spudzwareQuestNativeDiagnostics').orNull == 'true'
+
+// Manifest-level experiment: changing it requires a separately approved APK update.
+def taskIdentityOption = providers.gradleProperty('spudzwareQuestTaskIdentityTest').orElse('false').get()
+if (!(taskIdentityOption in ['true','false']) || (taskIdentityOption == 'true' && !nativeDiagnostics)) throw new GradleException('Task identity test requires an explicitly selected Quest development diagnostic build and a boolean option.')
+def runtimeHostOption = providers.gradleProperty('spudzwareQuestRuntimeHost').orElse('false').get()
+if (!(runtimeHostOption in ['true','false']) || (runtimeHostOption == 'true' && !nativeDiagnostics)) throw new GradleException('Quest runtime host requires an explicit development capability.')
+
+def runtimeHostDefault = providers.gradleProperty('spudzwareQuestRuntimeHostDefault').orElse('false').get()
+if (!(runtimeHostDefault in ['true','false']) || (runtimeHostDefault == 'true' && runtimeHostOption != 'true')) throw new GradleException('Normal Quest loading requires the compiled runtime-host capability.')
+
+def heapTagging = providers.gradleProperty('spudzwareQuestHeapTagging').orElse('on').get()
+if (!(heapTagging in ['on','off']) || (heapTagging == 'off' && !nativeDiagnostics)) throw new GradleException('Heap tagging OFF is allowed only in an explicitly selected Quest development diagnostic build.')
+android {
+    namespace 'net.spudzware.launcher.quest'
+    compileSdk 35
+    ndkVersion '27.2.12479018'
+    defaultConfig {
+        applicationId 'net.spudzware.launcher.quest'; minSdk 29; targetSdk 32; versionCode 4138; versionName '0.7.26'
+        manifestPlaceholders = [spudzwareQuestRuntimeHostDefault: runtimeHostDefault, spudzwareQuestRuntimeHost: runtimeHostOption, spudzwareNativeDiagnostics: nativeDiagnostics.toString(), spudzwareHeapTagging: (heapTagging == 'on').toString(), spudzwareQuestTaskIdentity: taskIdentityOption]
+        buildConfigField 'boolean', 'QUEST_RELEASE_UI', (providers.gradleProperty('spudzwareQuestReleaseUi').orNull == 'true').toString()
+        ndk { abiFilters 'arm64-v8a' }
+        externalNativeBuild { cmake { cppFlags '-std=c++17'; arguments '-DANDROID_STL=c++_shared' } }
+    }
+    androidResources { noCompress += ['wav', 'ogg'] }
+    // ByteHook prefab and AAR copies have the same ELF build ID; package one.
+    packaging { jniLibs { useLegacyPackaging true; pickFirsts += ['**/libbytehook.so']; keepDebugSymbols += ['**/liblwjgl*.so','**/libmobileglues.so','**/libfreetype.so','**/libjnidispatch.so','**/libspudzware_quest.so'] } }
+    buildFeatures { buildConfig true; prefab true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    externalNativeBuild { cmake { path file('src/main/cpp/CMakeLists.txt'); version '3.22.1' } }
+    buildTypes { release { minifyEnabled false; debuggable nativeDiagnostics } }
+    testOptions {
+        unitTests.returnDefaultValues = true
+        if (visualTests) {
+            unitTests.includeAndroidResources = true
+            unitTests.all {
+                maxHeapSize = '1g'
+                systemProperty 'spudzware.quest.hostRender', 'true'
+                systemProperty 'spudzware.quest.taskIdentityExpected', taskIdentityOption
+                systemProperty 'spudzware.quest.runtimeHostExpected', runtimeHostOption
+                systemProperty 'spudzware.quest.runtimeHostDefaultExpected', runtimeHostDefault
+                systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+                systemProperty 'spudzware.project.root', rootProject.projectDir.parentFile.absolutePath
+                systemProperty 'spudzware.fixture.dir', new File(rootProject.projectDir.parentFile, 'tests/native-services-2026-10-10').absolutePath
+                systemProperty 'spudzware.evidence.dir', new File(rootProject.projectDir.parentFile, 'tests/runtime-4012/screenshots').absolutePath
+                ['robolectric.dependency.dir','robolectric.offline','http.proxyHost','http.proxyPort','https.proxyHost','https.proxyPort','http.nonProxyHosts','javax.net.ssl.trustStore','spudzware.runtime.native.dir','spudzware.quest.install.inputs','spudzware.quest.install.host.processor.java','spudzware.quest.install.source.asset.zip','spudzware.quest.matrix','spudzware.evidence.dir','spudzware.current.evidence.dir','spudzware.quest4041.vivecraft'].each { key ->
+                    def value = System.getProperty(key)
+                    if (value) systemProperty key, value
+                }
+            }
+        }
+    }
+    if (visualTests) sourceSets.test.java.srcDir 'src/visualTest/java'
+}
+dependencies {
+    implementation files('libs/discord_partner_sdk.aar')
+    implementation project(':shared'); implementation 'org.khronos.openxr:openxr_loader_for_android:1.1.53'
+    testImplementation 'org.ow2.asm:asm-analysis:9.9'; testImplementation 'junit:junit:4.13.2'; testImplementation 'org.json:json:20250517'
+    if (visualTests) testImplementation 'org.robolectric:robolectric:4.15.1'
+}
+
+apply from: file('sdl-context.gradle')
+apply from: file('sdl-shader.gradle')
+apply from: file('sdl-android-xr.gradle')
+
+apply from: file('openal-events.gradle')
+
+apply from: file('legacy-fml.gradle')
+
+apply from: file('legacy4108.gradle')

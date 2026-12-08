@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "questcraft-inspired-host-1.21.11-fabric",
+  "status": "EXPERIMENTAL",
+  "physicalVisibilityVerified": false,
+  "minecraftVersion": "1.21.11",
+  "loaderVersion": "0.19.5",
+  "javaMajor": 21,
+  "nativeGeneration": "ANDROID_GLFW_LWJGL33",
+  "vivecraftVersion": "1.21.11-1.3.7",
+  "vivecraftSha256": "22eb7e3057b458d5d1eb0873b8298a3621e29be7544fa86c25ae7a457700d7dd",
+  "vivecraftReleaseTagRevision": "80bcebb5507de0d053a2249aac3678ab9ad93d30",
+  "provider": "existing MobileGlues 2.0.0 + system EGL",
+  "reference": "QCXR single application-process JVM ownership; no Unity or LTW binaries"
+}

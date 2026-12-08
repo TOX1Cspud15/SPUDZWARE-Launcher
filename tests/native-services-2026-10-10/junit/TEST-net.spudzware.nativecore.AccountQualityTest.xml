@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.nativecore.AccountQualityTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-10-10T08:03:40" hostname="7653da270f18" time="0.041">
+  <properties/>
+  <testcase name="expiredOrIncompleteSavedSessionCannotBecomeReady" classname="net.spudzware.nativecore.AccountQualityTest" time="0.003"/>
+  <testcase name="playlistCannotReadOutsideAudioAssets" classname="net.spudzware.nativecore.AccountQualityTest" time="0.003"/>
+  <testcase name="musicHonorsAllFocusAndLifecycleBoundaries" classname="net.spudzware.nativecore.AccountQualityTest" time="0.0"/>
+  <testcase name="successRequiresBothEntitlementAndRealProfile" classname="net.spudzware.nativecore.AccountQualityTest" time="0.02"/>
+  <testcase name="serviceOutageIsNotNonOwnership" classname="net.spudzware.nativecore.AccountQualityTest" time="0.002"/>
+  <testcase name="nonOwnerNeverGetsConnectedOrProfile" classname="net.spudzware.nativecore.AccountQualityTest" time="0.003"/>
+  <testcase name="appidRejectionPreservesMicrosoftConnection" classname="net.spudzware.nativecore.AccountQualityTest" time="0.001"/>
+  <testcase name="networkErrorIsNotNonOwnership" classname="net.spudzware.nativecore.AccountQualityTest" time="0.004"/>
+  <testcase name="failedProfileKeepsAccountUnready" classname="net.spudzware.nativecore.AccountQualityTest" time="0.001"/>
+  <testcase name="volumesAreBoundedAndCanBeSilent" classname="net.spudzware.nativecore.AccountQualityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.nativecore.NativeAuthTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-10-10T08:03:40" hostname="7653da270f18" time="0.023">
+  <properties/>
+  <testcase name="questHostingHardDenied" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="pendingAndSlowDown" classname="net.spudzware.nativecore.NativeAuthTest" time="0.0"/>
+  <testcase name="audienceMustSupportConsumer" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="revokedRefreshMapped" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="uncertifiedVRNeverAutoInstalls" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="invalidAndMissingTimingRejected" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="cancelDisconnectsAndPreventsTokenPoll" classname="net.spudzware.nativecore.NativeAuthTest" time="0.005"/>
+  <testcase name="publisherAndExplicitOverrideResolution" classname="net.spudzware.nativecore.NativeAuthTest" time="0.0"/>
+  <testcase name="providerValuesPreserved" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="xboxAndXstsSafeErrors" classname="net.spudzware.nativecore.NativeAuthTest" time="0.0"/>
+  <testcase name="realChainAndRotatedRefreshUseDirectEndpoints" classname="net.spudzware.nativecore.NativeAuthTest" time="0.003"/>
+  <testcase name="deviceloginAccepted" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="commonNativeInstanceModel" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="hostileUrlsRejected" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="profileValidation" classname="net.spudzware.nativecore.NativeAuthTest" time="0.0"/>
+  <testcase name="missingClientBlocksConfig" classname="net.spudzware.nativecore.NativeAuthTest" time="0.0"/>
+  <testcase name="ownershipRequiresNamedJavaEntitlement" classname="net.spudzware.nativecore.NativeAuthTest" time="0.0"/>
+  <testcase name="serviceLinkRejected" classname="net.spudzware.nativecore.NativeAuthTest" time="0.0"/>
+  <testcase name="missingConfigMakesNoNetworkRequest" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="expiryAndDeclineMapped" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="redaction" classname="net.spudzware.nativecore.NativeAuthTest" time="0.001"/>
+  <testcase name="otherOfficialProviderAddressAccepted" classname="net.spudzware.nativecore.NativeAuthTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

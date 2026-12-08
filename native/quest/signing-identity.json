@@ -1,0 +1,13 @@
+{
+  "platform": "Meta Quest",
+  "package_id": "net.spudzware.launcher.quest",
+  "keystore_name": "quest-debug.keystore",
+  "keystore_library_file_id": "libfile_db864b302e188191afe331fe9a3cf973",
+  "alias": "androiddebugkey",
+  "certificate_sha256": "fbb39f83706149a84e2272dc963dc5a97cf43b0883d5a8b5d98798cf3b96a5f0",
+  "effective_from_version_code": 4021,
+  "policy": "User approved this existing key for a fresh installation; reuse this exact certificate/private key for future Quest updates. Do not generate a replacement.",
+  "archived_certificate_sha256": "01d2e9c7eebf1b0f216b6e57c8aeacc5bb161b6d83b7a6410e600a0881937a02",
+  "archived_certificate_matches": false,
+  "configuration": "Use native/release-signing.gradle SPUDZWARE_QUEST_* inputs. Set SPUDZWARE_QUEST_CERT_SHA256 to certificate_sha256 above. Keep private keystore/passwords outside source and source bundles."
+}

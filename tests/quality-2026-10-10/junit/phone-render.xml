@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.launcher.mobile.PhoneQualityRenderTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-10T06:09:58" hostname="7138f639f65f" time="10.354">
+  <properties/>
+  <testcase name="firstDeviceCodeAppearsAndCannotClaimOwnership" classname="net.spudzware.launcher.mobile.PhoneQualityRenderTest" time="9.14"/>
+  <testcase name="phoneHomeAccountHostAndBack" classname="net.spudzware.launcher.mobile.PhoneQualityRenderTest" time="0.91"/>
+  <testcase name="landscapeKeepsFiveTabsVisible" classname="net.spudzware.launcher.mobile.PhoneQualityRenderTest" time="0.304"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

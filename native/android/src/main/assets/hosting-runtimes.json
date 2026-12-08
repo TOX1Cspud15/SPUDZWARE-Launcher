@@ -1,0 +1,52 @@
+{
+  "runtimes": [
+    {
+      "major": 17,
+      "abi": "arm64-v8a",
+      "url": "https://github.com/AngelAuraMC/angelauramc-openjdk-build/releases/download/download_jre17/jre17-android-arm64.tar.xz",
+      "sha256": "e162c860fe05ee4a4e4af7606437419879f6c748386a7b09fa77d10db6a64091",
+      "bytes": 26900804,
+      "source": "https://github.com/AngelAuraMC/angelauramc-openjdk-build"
+    },
+    {
+      "major": 17,
+      "abi": "x86_64",
+      "url": "https://github.com/AngelAuraMC/angelauramc-openjdk-build/releases/download/download_jre17/jre17-android-x86_64.tar.xz",
+      "sha256": "893e27d2aed8b40407f29fe939e2a0f193e5d55f72892a303db634b0808a2b61",
+      "bytes": 27780012,
+      "source": "https://github.com/AngelAuraMC/angelauramc-openjdk-build"
+    },
+    {
+      "major": 21,
+      "abi": "arm64-v8a",
+      "url": "https://github.com/AngelAuraMC/angelauramc-openjdk-build/releases/download/download_jre21/jre21-android-arm64.tar.xz",
+      "sha256": "8d41ec401ee59f7722df60ed991f81ad146e130452804bfdd8a05d3436f7bbfe",
+      "bytes": 28675516,
+      "source": "https://github.com/AngelAuraMC/angelauramc-openjdk-build"
+    },
+    {
+      "major": 21,
+      "abi": "x86_64",
+      "url": "https://github.com/AngelAuraMC/angelauramc-openjdk-build/releases/download/download_jre21/jre21-android-x86_64.tar.xz",
+      "sha256": "cb88723961f5f9ad63afa1f212eb199816c27cabfd7dc66567bde1d8fb69713b",
+      "bytes": 29662988,
+      "source": "https://github.com/AngelAuraMC/angelauramc-openjdk-build"
+    },
+    {
+      "major": 25,
+      "abi": "arm64-v8a",
+      "url": "https://github.com/AngelAuraMC/angelauramc-openjdk-build/releases/download/download_jre25/jre25-android-arm64.tar.xz",
+      "sha256": "d3eb7afe2240c26728a1bb440502c5f18ac3883e932d202dd7f0c9bcbbce4c37",
+      "bytes": 38031580,
+      "source": "https://github.com/AngelAuraMC/angelauramc-openjdk-build"
+    },
+    {
+      "major": 25,
+      "abi": "x86_64",
+      "url": "https://github.com/AngelAuraMC/angelauramc-openjdk-build/releases/download/download_jre25/jre25-android-x86_64.tar.xz",
+      "sha256": "7fca862ee1b2d5fe23cd9c9c3d9b7ad3c241947ad1a6cc9464ef2e674867105d",
+      "bytes": 39061384,
+      "source": "https://github.com/AngelAuraMC/angelauramc-openjdk-build"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+// App-only corrected MobileGlues asset, selected exclusively by Quest ANDROID_LWJGL34.
+import groovy.json.JsonSlurper
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+def provider=new File(rootProject.projectDir.parentFile,'Build/shader-token4089/provider')
+tasks.named('prepareQuestSdlContextAssets').configure {
+    inputs.dir(provider)
+    inputs.file(file('sdl-shader.gradle'))
+    doLast {
+        def assets=layout.buildDirectory.dir('generated/quest-sdl-context/assets').get().asFile
+        def library=new File(provider,'libmobileglues.so')
+        if(!library.isFile())throw new GradleException('Build and verify the pinned shader repair before packaging.')
+        def pin=MessageDigest.getInstance('SHA-256').digest(library.bytes).encodeHex().toString()
+        def target=new File(assets,'runtime/quest-sdl-mobileglues');target.mkdirs()
+        copy { from provider; into target; include 'libmobileglues.so','LICENSE.txt','SOURCE.txt' }
+        def manifestFile=new File(assets,'spudzware-runtime.json')
+        def manifest=new JsonSlurper().parse(manifestFile)
+        manifest.quest.sdlShaderCompilerFix=[asset:'runtime/quest-sdl-mobileglues/libmobileglues.so',checksum:pin,size:library.length(),abi:'arm64-v8a',sourceRevision:'fbc4e412e353302607ba36489b2dd573b5becb25',adaptation:'Uniform keyword token boundaries only; Quest SDL selection',license:'LGPL-2.1-only']
+        manifestFile.setText(JsonOutput.prettyPrint(JsonOutput.toJson(manifest)),'UTF-8')
+    }
+}

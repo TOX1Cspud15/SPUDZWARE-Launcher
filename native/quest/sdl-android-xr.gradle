@@ -1,0 +1,21 @@
+// Quest-only generated asset overlay. Phone/legacy JARs and native libraries stay intact.
+def repository = rootProject.projectDir.parentFile
+def compileXrAbi = tasks.register('compileQuestAndroidXrAbiPatch', JavaCompile) {
+    source new File(repository,'scripts/quest-xr-abi4090/QuestAndroidXrAbiPatch.java')
+    classpath = configurations.questSdlContextTool
+    destinationDirectory.set(layout.buildDirectory.dir('tools/quest-android-xr-abi'))
+    sourceCompatibility='17'; targetCompatibility='17'
+}
+tasks.named('prepareQuestSdlContextAssets').configure {
+    dependsOn compileXrAbi
+    inputs.file(new File(repository,'scripts/quest-xr-abi4090/QuestAndroidXrAbiPatch.java'))
+    inputs.file(file('sdl-android-xr.gradle'))
+    doLast {
+        javaexec {
+            classpath = files(compileXrAbi.get().destinationDirectory) + configurations.questSdlContextTool
+            mainClass.set('QuestAndroidXrAbiPatch')
+            args layout.buildDirectory.dir('generated/quest-sdl-context/assets').get().asFile.absolutePath
+            maxHeapSize='128m'
+        }
+    }
+}

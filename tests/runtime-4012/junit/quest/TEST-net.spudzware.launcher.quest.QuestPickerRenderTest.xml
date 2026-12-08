@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.launcher.quest.QuestPickerRenderTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-11T09:51:44" hostname="c875b1589e40" time="4.466">
+  <properties/>
+  <testcase name="uninstalledHomeHasInstallAndBusyHomeHasOnlyCancel" classname="net.spudzware.launcher.quest.QuestPickerRenderTest" time="4.076"/>
+  <testcase name="homeExposesBothPickersAndVersionPickerKeepsPendingReleaseVisible" classname="net.spudzware.launcher.quest.QuestPickerRenderTest" time="0.227"/>
+  <testcase name="knownIncompatibleReviewDisablesInstallationAndQualityCyclesKeepMusicPreference" classname="net.spudzware.launcher.quest.QuestPickerRenderTest" time="0.163"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

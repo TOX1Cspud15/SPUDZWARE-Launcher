@@ -1,0 +1,50 @@
+# Dependencies and generated build output
+node_modules/
+target/
+dist/
+Build/
+Output/
+Reports/
+release/
+**/build/
+**/.gradle/
+**/.cxx/
+**/__pycache__/
+*.pyc
+*.log
+*.tsbuildinfo
+*.dmp
+
+# Local configuration, account stores and signing material
+.env
+.env.*
+!.env.example
+*.local.*
+local.properties
+*.jks
+*.keystore
+*.key
+*.pem
+*.p12
+*.pfx
+*.db
+*.sqlite
+*.sqlite3
+tests/live-data/
+tests/artifacts/
+**/screenshots/
+
+# External compiled runtime and separately licensed SDK inputs
+*.apk
+*.aab
+*.aar
+*.so
+*.dll
+*.exe
+*.class
+*.jar
+!native/gradle/wrapper/gradle-wrapper.jar
+
+# Local editor state
+.idea/
+.vscode/

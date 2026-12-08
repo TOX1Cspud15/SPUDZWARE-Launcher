@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.launcher.mobile.hosting.HostingTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-10-10T06:14:04" hostname="7138f639f65f" time="0.255">
+  <properties/>
+  <testcase name="pathsAndExternalSymlinksRejected" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.01"/>
+  <testcase name="atomicFilesRoundTrip" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.005"/>
+  <testcase name="trustedOriginAndProtocolRequired" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.007"/>
+  <testcase name="orphanChildLeaseBlocksWorldWrites" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.081"/>
+  <testcase name="validBackupRestoresWorldAndKeepsPrevious" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.014"/>
+  <testcase name="startsCommandsStopsActualChildAndRedactsOutput" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.07"/>
+  <testcase name="desktopBinaryFrameExact" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.001"/>
+  <testcase name="tokensAreRedacted" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.001"/>
+  <testcase name="frameRejectsMalformedLengthsAndUtf8" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.002"/>
+  <testcase name="ramBudgetAndThermalLimits" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.003"/>
+  <testcase name="reconnectBounded" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.001"/>
+  <testcase name="controlBoundToServerIdentity" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.004"/>
+  <testcase name="supportedServerSettingsAreExplicit" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.003"/>
+  <testcase name="liveWorldLeasePreventsRestore" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.002"/>
+  <testcase name="zipTraversalAndMissingWorldRejectedCleanly" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.006"/>
+  <testcase name="multiplexesTwoRealTcpPlayersWithoutCrossTraffic" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.027"/>
+  <testcase name="decompressionBombRejectedCleanly" classname="net.spudzware.launcher.mobile.hosting.HostingTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

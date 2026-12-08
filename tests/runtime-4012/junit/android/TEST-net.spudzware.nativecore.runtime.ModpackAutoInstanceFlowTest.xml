@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.nativecore.runtime.ModpackAutoInstanceFlowTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-11T09:42:50" hostname="c875b1589e40" time="26.192">
+  <properties/>
+  <testcase name="failedPackKeepsOldSelectionAndDoesNotOfferPrematurePlay" classname="net.spudzware.nativecore.runtime.ModpackAutoInstanceFlowTest" time="8.489"/>
+  <testcase name="interruptedCreateAnotherResumesThatExactInstance" classname="net.spudzware.nativecore.runtime.ModpackAutoInstanceFlowTest" time="6.404"/>
+  <testcase name="ownershipGateNeverCreatesAnInstance" classname="net.spudzware.nativecore.runtime.ModpackAutoInstanceFlowTest" time="0.091"/>
+  <testcase name="samePackReusesInstanceAndExplicitCreateAnotherMakesSecond" classname="net.spudzware.nativecore.runtime.ModpackAutoInstanceFlowTest" time="6.505"/>
+  <testcase name="installCreatesDedicatedInstanceOnlySelectsAfterActualValidation" classname="net.spudzware.nativecore.runtime.ModpackAutoInstanceFlowTest" time="4.702"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

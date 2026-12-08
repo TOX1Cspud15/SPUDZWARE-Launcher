@@ -1,0 +1,28 @@
+// Optional Discord RPC only. No SDL, EGL or game JVM dependencies.
+tasks.register('buildPhoneDiscord') {
+    inputs.files 'src/main/cpp/discord_presence.cpp', '../quest/libs/discord_partner_sdk.aar'
+    outputs.dir layout.buildDirectory.dir('generated/mobile-discord')
+    doLast {
+        def sdk=System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+        if(!sdk)throw new GradleException('Set ANDROID_HOME to the existing Android SDK.')
+        def host=new File(sdk,'ndk/27.2.12479018/toolchains/llvm/prebuilt').listFiles()?.find { it.isDirectory() }
+        if(!host)throw new GradleException('Install NDK 27.2.12479018 for the presence bridge.')
+        def headers=new File(layout.buildDirectory.get().asFile,'discord-sdk-headers')
+        def libraries=new File(layout.buildDirectory.get().asFile,'discord-sdk-libraries')
+        new java.util.zip.ZipFile(file('../quest/libs/discord_partner_sdk.aar')).withCloseable { zip ->
+            zip.entries().each { entry ->
+                def prefix='prefab/modules/discord_partner_sdk/include/'
+                File target=null
+                if(!entry.directory&&entry.name.startsWith(prefix))target=new File(headers,entry.name.substring(prefix.length()))
+                if(entry.name.matches('jni/(arm64-v8a|x86_64)/libdiscord_partner_sdk\\.so'))target=new File(libraries,entry.name.substring(4))
+                if(target!=null){assert target.canonicalPath.startsWith(layout.buildDirectory.get().asFile.canonicalPath+File.separator);target.parentFile.mkdirs();zip.getInputStream(entry).withCloseable { input -> target.withOutputStream { it << input } }}
+            }
+        }
+        ['arm64-v8a':'aarch64-linux-android26','x86_64':'x86_64-linux-android26'].each { abi,triple ->
+            def output=layout.buildDirectory.file('generated/mobile-discord/'+abi+'/libspudzware_mobile_discord.so').get().asFile
+            output.parentFile.mkdirs()
+            exec { commandLine new File(host,'bin/'+triple+'-clang++'+(System.getProperty('os.name').startsWith('Windows')?'.cmd':'')), '-std=c++17','-O2','-fPIC','-shared','-static-libstdc++','-Wl,-z,max-page-size=16384','-Wl,-soname,libspudzware_mobile_discord.so','-I'+headers.absolutePath,file('src/main/cpp/discord_presence.cpp'),'-L'+new File(libraries,abi).absolutePath,'-ldiscord_partner_sdk','-llog','-o',output }
+        }
+    }
+}
+tasks.configureEach { if(name.startsWith('merge')&&name.endsWith('JniLibFolders'))dependsOn 'buildPhoneDiscord' }

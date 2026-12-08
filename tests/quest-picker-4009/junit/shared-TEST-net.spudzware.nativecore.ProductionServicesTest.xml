@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.nativecore.ProductionServicesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-10T18:52:51" hostname="e85a29b33601" time="0.007">
+  <properties/>
+  <testcase name="invalidProductionEndpointsAndTenantAreRejected" classname="net.spudzware.nativecore.ProductionServicesTest" time="0.001"/>
+  <testcase name="publicConfigIsExactAndConsumerOnly" classname="net.spudzware.nativecore.ProductionServicesTest" time="0.0"/>
+  <testcase name="actualServerPCAuthPhraseIsNotFalseConnected" classname="net.spudzware.nativecore.ProductionServicesTest" time="0.002"/>
+  <testcase name="onlyValidRealRouteResponseCanBeConnected" classname="net.spudzware.nativecore.ProductionServicesTest" time="0.0"/>
+  <testcase name="offlineCanReconnectWithoutRestart" classname="net.spudzware.nativecore.ProductionServicesTest" time="0.002"/>
+  <testcase name="pauseCancelsAndRejectsLateSuccess" classname="net.spudzware.nativecore.ProductionServicesTest" time="0.002"/>
+  <testcase name="retryBackoffIsBounded" classname="net.spudzware.nativecore.ProductionServicesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {matchingInstall,installStatus} from '../src/lib/installation-state.ts';
+const complete={id:'repair',instance_id:'instance',action:'instance_install',status:'complete',started:1,installation:{fingerprint:'current',state:'READY',components:[{id:'validate',name:'Validate installation',status:'COMPLETE',reused:false}]}};
+assert.equal(matchingInstall(complete,'current'),complete,'A complete repair stays visible during the separate readiness recheck');
+assert.equal(installStatus(matchingInstall(complete,'current')),'READY');
+assert.equal(matchingInstall(complete,'different'),undefined,'A prior configuration cannot claim readiness');
+assert.equal(matchingInstall({...complete,status:'running'},'different')?.id,'repair','An active worker remains visible');
+assert.equal(matchingInstall({...complete,installation:undefined},undefined)?.id,'repair','A legacy terminal task remains reviewable');
+assert.equal(matchingInstall(undefined,'current'),undefined);
+console.log('PASS: completed installation snapshot survives readiness recheck; stale profiles stay excluded.');

@@ -1,0 +1,368 @@
+[
+  {
+    "path": "native/quest/libs/discord_partner_sdk.aar",
+    "bytes": 29875932,
+    "sha256": "b1b2491f1e1848c79fd6f1986d5aa1e0c8019e88a6e62c7be06b89e8e4870933",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/26.1-family/vivecraft-26.1.2-1.3.15-spudzware-android1-fabric-family4094.jar",
+    "bytes": 6834137,
+    "sha256": "2817a1a63fb29740445488a06339dbc99ff6e1dac5be4dba8c8450bf9d226474",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/26.1-family/vivecraft-26.1.2-1.3.15-spudzware-android1-forge-family4094.jar",
+    "bytes": 14651345,
+    "sha256": "859f0cfa01df7c81a942c0782dae7be821ce548523de953785a4acea418bd2e9",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/26.1-family/vivecraft-26.1.2-1.3.15-spudzware-android1-neoforge-family4094.jar",
+    "bytes": 14653194,
+    "sha256": "20f2965d130a19b63505a42271b8afb83c10c731b4904d8f8e976ac6ecd00d67",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/fml12111/vivecraft-1.21.11-1.3.7-forge-android4097.jar",
+    "bytes": 4756704,
+    "sha256": "c7a58acda2029c8aa90827b5c02240fc6a93fd3340c5d309b36b5fdb92bfe9d3",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/fml12111/vivecraft-1.21.11-1.3.7-neoforge-android4097.jar",
+    "bytes": 4755656,
+    "sha256": "1b5be0dc7c11795739c60fd008b1e2750ba30d320a6a49b702e3313a469240da",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/legacy12110/vivecraft-1.21.10-1.3.4-forge-android4096.jar",
+    "bytes": 4661243,
+    "sha256": "633d2f828681d6d337ab6d17c3408aa1b875b0f4a048551b36a205a53834b7fb",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/legacy12110/vivecraft-1.21.10-1.3.4-neoforge-android4096.jar",
+    "bytes": 4660142,
+    "sha256": "bd01670d73ce651d5de6bd3f7153543f81736fe7506187660d4f883c85385fe0",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.1-forge-android4108.jar",
+    "bytes": 4118687,
+    "sha256": "d176f9f30907d23a7e9b664597b7ae768692a2d1c7eac8df359347234963bbf9",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.1-neoforge-android4108.jar",
+    "bytes": 4117317,
+    "sha256": "40a12ad12bb61356a721b7e3e3181e803efdd805d722f35fde9d09b740cad011",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.3-fabric-android4108.jar",
+    "bytes": 5455391,
+    "sha256": "35496ab254b83bf581276e4d39d018b88fc9dc9e9f457e0b0a44eb642fcc4e72",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.3-forge-android4108.jar",
+    "bytes": 4119361,
+    "sha256": "cc43b76978d3ee172127a2007572c393af1dfeeabddb3ef1dd23c56298f8f03d",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.3-neoforge-android4108.jar",
+    "bytes": 4118189,
+    "sha256": "6e8ca6614914cadb72bc8f745973265eaccca71fca06739498328612ed8642cc",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.4-forge-android4108.jar",
+    "bytes": 4120965,
+    "sha256": "ed59ef875251ee40186a6982fc9b04ef1baed7423f32f5226ec52afd6dbf3829",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.4-neoforge-android4108.jar",
+    "bytes": 4119883,
+    "sha256": "913e89ce89db4bcd0c88a4959369153cab3a1510dd4b246df56ec17e5dfb57b7",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.5-forge-android4108.jar",
+    "bytes": 4639593,
+    "sha256": "b43e794ef93104b4cb74e2afce839012a43ddb5ebb7cf9500c95ac268e41c9ea",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.5-neoforge-android4108.jar",
+    "bytes": 4636898,
+    "sha256": "0564a103ab6fd29727df3069210a2679a9d6800966493ddd6ab5a5bdb4ae4066",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.6-neoforge-android4108.jar",
+    "bytes": 4651284,
+    "sha256": "6491cdc2456bbe92ee7cc196af954c95d3731f4fd9828cf655faaa3923bf8b49",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.8-forge-android4108.jar",
+    "bytes": 4653012,
+    "sha256": "033b64fec6e42ac6542e010bec9dcf248da77d76ef8062d9242a7082ca85fb8d",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.8-neoforge-android4108.jar",
+    "bytes": 4651223,
+    "sha256": "6198ed2f2b853dd67ff86d300f9c0b4cac83c825d7dd85ee2fac09f82bf16a89",
+    "included": false
+  },
+  {
+    "path": "native/quest/src/main/assets/runtime/vivecraft/quest4108/vivecraft-1.21.9-neoforge-android4108.jar",
+    "bytes": 4659808,
+    "sha256": "b64e378db9fa450eada80455eb686eecbb1b1c4ddc860127d7bee22f348c3358",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/jna-java.jar",
+    "bytes": 209611,
+    "sha256": "267509caf15c91259ec959778dce08229cb3eccf8df9b8201882967050d7a52c",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/jna-platform-5.13.0.jar",
+    "bytes": 1363209,
+    "sha256": "474d7b88f6e97009b6ec1d98c3024dd95c23187c65dabfbc35331bcac3d173dd",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl-glfw-classes.jar",
+    "bytes": 2939392,
+    "sha256": "26b9efa25709a9cd414a2ad2378615031b2dd2b7e9e8929fc45f9708d441839b",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/android-lwjgl34.jar",
+    "bytes": 12812040,
+    "sha256": "7173e4a5f9ae808c5f53819b2f4733a17539898d5202dbd34d8b4ccd8b6db91a",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/libfreetype.so",
+    "bytes": 733760,
+    "sha256": "68638d4ee371a79027accf1f1bb3c489f40d912590c5970877c035bbd2c272bd",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/liblwjgl.so",
+    "bytes": 558960,
+    "sha256": "e76694d8a4ce0f9922c93b1c2e5776f317a9339c9013d776147e4c4a84d7f91e",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/liblwjgl_nanovg.so",
+    "bytes": 311416,
+    "sha256": "9f640ca57cb787feea8b17e4d4aa2f463ec954358cdfaa776a7d4c66c9de5bc0",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/liblwjgl_opengl.so",
+    "bytes": 352736,
+    "sha256": "ccc474a7691bc1b4e6ae36905c19eb7c53cf916d94ca9e0b35a564bbcad26b1f",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/liblwjgl_spng.so",
+    "bytes": 94744,
+    "sha256": "fc2a68d37bf754258d869f6b7875fd20fbcbc58b30616bf9f789262788513f9e",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/liblwjgl_stb.so",
+    "bytes": 420504,
+    "sha256": "adefdf01f6f0ff384b6302c73ce5f7c0bf45695d9e20a28eae832a43c6cc46f1",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/liblwjgl_tinyfd.so",
+    "bytes": 88264,
+    "sha256": "e3c2b6849c73a8bc7221eb1db167773270bfeb3433b6fb1240adfeaeb615f8b9",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/liblwjgl_vma.so",
+    "bytes": 499600,
+    "sha256": "c7d58d5bff0b5c90bdfa13f646fe52140ab294b8a6f63533367a018095f2a16d",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/libSDL3.so",
+    "bytes": 2040128,
+    "sha256": "0ca50998681a75c26cdd1505b1a1562c9d7c007f9a3e916c4b031e456eb65e6c",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/libshaderc.so",
+    "bytes": 8603992,
+    "sha256": "3ea0879da7809ab0ec74f8012ca7129e5383f4431d46d514171076f843a177f0",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/lwjgl34/arm64-v8a/libspirv-cross-c-shared.so",
+    "bytes": 4702448,
+    "sha256": "0e108b3209fcb5880effff56175421f55b24470cb78781631d51512e8d09d41d",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/vivecraft/26.1.2/vivecraft-26.1.2-1.3.15-spudzware-android1-fabric.jar",
+    "bytes": 6880443,
+    "sha256": "90d7e57ca12defb1df276a9d45de85c583d7dcb00bdda274265f1a5a7927a1c2",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/vivecraft/26.1.2/vivecraft-26.1.2-1.3.15-spudzware-android1-forge.jar",
+    "bytes": 14651344,
+    "sha256": "b275b92e007a3fe0c7589e3fe301693eb8c84b32d645b6ce8dcc4147b1122ba8",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/vivecraft/26.1.2/vivecraft-26.1.2-1.3.15-spudzware-android1-neoforge.jar",
+    "bytes": 14653195,
+    "sha256": "5df12c1a2b1f83e0e642d34c2f449d02278de36f0f75a2036a6f131d2b762bd5",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/vivecraft/26.2/vivecraft-26.2-1.3.19-fabric.jar",
+    "bytes": 18183159,
+    "sha256": "bb025b90681054f524eeb95e60a62cd0777dbb0510553509a6cc1db9c93166bb",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/vivecraft/26.2/vivecraft-26.2-1.3.19-forge.jar",
+    "bytes": 14682267,
+    "sha256": "29f7365b72ba41d75db66fc540c12c02ed2ce857d5119dc3187bd4154de9bb17",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/vivecraft/26.2/vivecraft-26.2-1.3.19-neoforge.jar",
+    "bytes": 14796021,
+    "sha256": "306b9941c5a236fa68b6518501f4f3fc75753d2f1a9760be560da96b359af7b8",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/vivecraft/26.3/vivecraft-26.3-1.3.17-spudzware-android1-fabric.jar",
+    "bytes": 16431581,
+    "sha256": "e9b94dfa0e044fb46b967aa11ea124094d7fac624ff15dc2e683266fe7121737",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/vivecraft/26.3/vivecraft-26.3-1.3.17-spudzware-android1-forge.jar",
+    "bytes": 14694639,
+    "sha256": "40cecbced66be2e2b43918506d2ba43522cfdf513ca6d32120d0da98344f6a78",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/assets/runtime/vivecraft/26.3/vivecraft-26.3-1.3.17-spudzware-android1-neoforge.jar",
+    "bytes": 14696306,
+    "sha256": "9ab5a5fed6b25fe9f4e54c0c6b6a9c356dfc969140112c48c426dedfbd92fe48",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/arm64-v8a/libfreetype.so",
+    "bytes": 706136,
+    "sha256": "9caeec136f7b997423b38b857918bc5b27d421e5410d63d3bcb6447a252d9406",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/arm64-v8a/libjnidispatch.so",
+    "bytes": 157720,
+    "sha256": "b045244e81ae15175ea9019cb8b787b9e1ac608d69c12b27110ab26bf4307e52",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/arm64-v8a/liblwjgl.so",
+    "bytes": 495456,
+    "sha256": "7cd38e1550505f47a941476a8ba8be0e2341822d1d66309fc7c8afb8b6ab5c37",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/arm64-v8a/liblwjgl_nanovg.so",
+    "bytes": 351376,
+    "sha256": "c599b785f8d871635a53c17efdf0c3e47a7135af4bf79f1a58fc82d319ab346c",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/arm64-v8a/liblwjgl_opengl.so",
+    "bytes": 360280,
+    "sha256": "2e5b83ed440507a928306f955db73d48261a33d55f131d665df329ecb7b664e7",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/arm64-v8a/liblwjgl_stb.so",
+    "bytes": 347408,
+    "sha256": "fbc9fb88310268f14150734a360c4e1839bd2bf81245d67b2bd4b38e63f43c46",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/arm64-v8a/liblwjgl_tinyfd.so",
+    "bytes": 81912,
+    "sha256": "0da99be886e3b7f22f36616ea3425a512cf5ebdeceb40ff250ef1efb427d7f43",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/arm64-v8a/libmobileglues.so",
+    "bytes": 6120864,
+    "sha256": "3c87948b9b362ad2b6cf48e43ea181014f9999fe4607db0eff8b9db52d385fcd",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/x86_64/libfreetype.so",
+    "bytes": 795216,
+    "sha256": "ef87aa51523bd2b9b34336610c3c72e5365602ad3efa109747a28c79471ff9b4",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/x86_64/libjnidispatch.so",
+    "bytes": 108632,
+    "sha256": "fded0c44805579f329b78a4a8f8b4f7281e9156a08e1ba92c78ced1b25e4edfd",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/x86_64/liblwjgl.so",
+    "bytes": 471184,
+    "sha256": "f23b197c47aca72f2b2c62a4bb05362533fca09996ea28859000f8591a20d780",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/x86_64/liblwjgl_nanovg.so",
+    "bytes": 419656,
+    "sha256": "76e972a81dc145657616f009ffa6d94fe2f661e9d06dbaab5e69553f34b17214",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/x86_64/liblwjgl_opengl.so",
+    "bytes": 374504,
+    "sha256": "7c94c36227caf0ab80de3de8e08647c3ceabe24267fdb1a69289df14e31519f1",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/x86_64/liblwjgl_stb.so",
+    "bytes": 412368,
+    "sha256": "50bde0508553ba8abf0c4fee4473ffa8df6a686ab67c8b70056c7401cdd1cd7b",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/x86_64/liblwjgl_tinyfd.so",
+    "bytes": 83504,
+    "sha256": "d4b4c7b40b6704098734fe58a3264c6019a0fa62a91b497ceb52db80df244119",
+    "included": false
+  },
+  {
+    "path": "native/shared/src/main/jniLibs/x86_64/libmobileglues.so",
+    "bytes": 6441248,
+    "sha256": "23b4d66f4a0af0051edd967370420bf21dbb044167d58e59e649b6b356e30538",
+    "included": false
+  }
+]

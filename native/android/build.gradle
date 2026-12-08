@@ -1,0 +1,72 @@
+plugins { id 'com.android.application' }
+apply from: 'sdl-context.gradle'
+apply from: 'discord.gradle'
+def visualTests = providers.gradleProperty('spudzwareVisualTests').orNull == 'true'
+def mobileRelease = [
+    beta: [code: 4046, name: '0.6.4-beta.1'],
+    stable: [code: 4047, name: '0.6.4'],
+    catalog: [code: 4048, name: '0.6.5'],
+    controls: [code: 4049, name: '0.6.6'],
+    keyboard: [code: 4050, name: '0.6.7'],
+    improvements: [code: 4051, name: '0.6.8'],
+].get(providers.gradleProperty('spudzwareMobileRelease').orNull, [code: 4045, name: '0.6.3'])
+android {
+    namespace 'net.spudzware.launcher.mobile'
+    compileSdk 35
+    defaultConfig { applicationId 'net.spudzware.launcher.mobile'; minSdk 26; targetSdk 35; versionCode mobileRelease.code; versionName mobileRelease.name; testInstrumentationRunner (providers.gradleProperty('spudzwareAuthDeviceTests').orNull == 'true' ? 'net.spudzware.nativecore.SecureVaultInstrumentation' : 'net.spudzware.launcher.mobile.HostingInstrumentation'); ndk { abiFilters 'arm64-v8a', 'x86_64' } }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes { release { minifyEnabled false } }
+    sourceSets.main.jniLibs.srcDir layout.buildDirectory.dir('generated/hosting-runner')
+    sourceSets.main.jniLibs.srcDir layout.buildDirectory.dir('generated/mobile-discord')
+    sourceSets.main.java.exclude 'net/spudzware/launcher/mobile/hosting/ServiceAccount.java', 'net/spudzware/launcher/mobile/hosting/ServiceCredentials.java', 'net/spudzware/launcher/mobile/hosting/HostHttp.java'
+    // ByteHook prefab and AAR copies have the same ELF build ID; package one.
+    packaging { jniLibs { useLegacyPackaging true; pickFirsts += ['**/libbytehook.so']; keepDebugSymbols += ['**/liblwjgl*.so','**/libmobileglues.so','**/libfreetype.so','**/libjnidispatch.so','**/libspudzware_java.so'] } }
+    testOptions {
+        unitTests.returnDefaultValues = true
+        if (visualTests) {
+            unitTests.includeAndroidResources = true
+            unitTests.all {
+                maxHeapSize = '1g'
+                systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+                systemProperty 'spudzware.project.root', rootProject.projectDir.parentFile.absolutePath
+                systemProperty 'spudzware.fixture.dir', new File(rootProject.projectDir.parentFile, 'tests/native-services-2026-10-10').absolutePath
+                systemProperty 'spudzware.evidence.dir', new File(rootProject.projectDir.parentFile, 'tests/runtime-4012/screenshots').absolutePath
+                systemProperty 'spudzware.current.evidence.dir', new File(rootProject.projectDir.parentFile, 'tests/runtime-4012/screenshots').absolutePath
+                ['http.proxyHost','http.proxyPort','https.proxyHost','https.proxyPort','http.nonProxyHosts','javax.net.ssl.trustStore','spudzware.runtime.native.dir','spudzware.evidence.dir','spudzware.current.evidence.dir'].each { key ->
+                    def value = System.getProperty(key)
+                    if (value) systemProperty key, value
+                }
+            }
+        }
+    }
+    if (visualTests) sourceSets.test.java.srcDir 'src/visualTest/java'
+}
+tasks.register('buildHostingRunner') {
+    inputs.file 'src/main/cpp/java_runner.cpp'
+    outputs.dir layout.buildDirectory.dir('generated/hosting-runner')
+    doLast {
+        def sdk = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+        if (!sdk) throw new GradleException('Set ANDROID_HOME to the Android SDK.')
+        def ndk = new File(sdk, 'ndk/27.2.12479018/toolchains/llvm/prebuilt')
+        def host = ndk.listFiles()?.find { it.isDirectory() }
+        if (!host) throw new GradleException('Install NDK 27.2.12479018 for the server runner.')
+        ['arm64-v8a':'aarch64-linux-android26', 'x86_64':'x86_64-linux-android26'].each { abi, triple ->
+            def output = layout.buildDirectory.file('generated/hosting-runner/'+abi+'/libspudzware_java.so').get().asFile
+            output.parentFile.mkdirs()
+            exec { commandLine new File(host,'bin/'+triple+'-clang++'+(System.getProperty('os.name').startsWith('Windows')?'.cmd':'')), '-std=c++17', '-O2', '-fPIE', '-pie', '-static-libstdc++', '-Wl,-z,max-page-size=16384', file('src/main/cpp/java_runner.cpp'), '-ldl', '-o', output }
+        }
+    }
+}
+tasks.configureEach { if (name.startsWith('merge') && name.endsWith('JniLibFolders')) dependsOn 'buildHostingRunner' }
+dependencies {
+    implementation files('../quest/libs/discord_partner_sdk.aar')
+    implementation project(':shared')
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'org.apache.commons:commons-compress:1.27.1'
+    implementation 'org.tukaani:xz:1.10'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    if (visualTests) testImplementation 'org.robolectric:robolectric:4.15.1'
+}

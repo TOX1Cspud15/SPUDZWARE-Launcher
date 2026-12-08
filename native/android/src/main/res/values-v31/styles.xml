@@ -1,0 +1,15 @@
+<resources>
+    <style name="SpudzwareTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:alertDialogTheme">@style/SpudzwareDialog</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/spudz_violet</item>
+        <item name="android:windowBackground">@color/spudz_black</item>
+        <item name="android:statusBarColor">@color/spudz_black</item>
+        <item name="android:navigationBarColor">@color/spudz_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/spudz_black</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/spudzware_brand_mark</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/spudz_black</item>
+    </style>
+</resources>

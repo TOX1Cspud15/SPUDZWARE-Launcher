@@ -1,0 +1,15 @@
+// Explicit local validation only. Production/store builds retain all lint rules.
+// Preserve the recovered Quest target instead of changing runtime behavior
+// without device acceptance. New Meta listings need a separate API 34 migration.
+if (gradle.startParameter.projectProperties['spudzwareUnsignedValidation'] != 'true') {
+    throw new GradleException('This init script requires -PspudzwareUnsignedValidation=true; do not use it for store publication.')
+}
+gradle.beforeProject { project ->
+    project.plugins.withId('com.android.application') {
+        if (project.name == 'quest') {
+            project.extensions.getByName('android').lint {
+                disable 'ExpiredTargetSdkVersion'
+            }
+        }
+    }
+}

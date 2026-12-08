@@ -1,0 +1,17 @@
+{
+  "background": "#09090f",
+  "surface": "#14141f",
+  "surfaceRaised": "#1c1b2b",
+  "border": "#302b42",
+  "text": "#f5f3fb",
+  "muted": "#afa8c1",
+  "accent": "#a78bfa",
+  "primary": "#7c4de5",
+  "success": "#7cddb0",
+  "warning": "#e6bf83",
+  "radius": { "control": 12, "card": 22, "panel": 28 },
+  "spacing": [4, 8, 12, 16, 24, 32, 48],
+  "motionMs": { "press": 120, "enter": 220 },
+  "minimumTouchDp": 48,
+  "questPanelDistanceMeters": 2.4
+}

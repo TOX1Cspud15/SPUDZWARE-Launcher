@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.launcher.mobile.InstancePickerRenderTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-10T18:49:42" hostname="e85a29b33601" time="5.241">
+  <properties/>
+  <testcase name="manualVersionChangePreservesSelectedLoaderAndOriginalInstance" classname="net.spudzware.launcher.mobile.InstancePickerRenderTest" time="4.499"/>
+  <testcase name="manualLoaderPickerOffersProfileChoicesAndNeverRestoresFabric" classname="net.spudzware.launcher.mobile.InstancePickerRenderTest" time="0.47"/>
+  <testcase name="vrModeUsesQuestCompatibilityRatherThanEnablingEveryLoader" classname="net.spudzware.launcher.mobile.InstancePickerRenderTest" time="0.272"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

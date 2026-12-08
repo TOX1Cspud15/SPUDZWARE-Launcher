@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.nativecore.runtime.RuntimeCoreTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-11T09:30:23" hostname="c875b1589e40" time="0.204">
+  <properties/>
+  <testcase name="bothQuestRecipesStayExperimental" classname="net.spudzware.nativecore.runtime.RuntimeCoreTest" time="0.013"/>
+  <testcase name="signedCatalogueRejectsRollbackNativeChangesAndAcceptanceClaims" classname="net.spudzware.nativecore.runtime.RuntimeCoreTest" time="0.189"/>
+  <testcase name="java8And17ProfilesCoexist" classname="net.spudzware.nativecore.runtime.RuntimeCoreTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

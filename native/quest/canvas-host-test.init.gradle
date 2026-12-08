@@ -1,0 +1,10 @@
+// Canvas-only host validation using the locally cached Robolectric API 28.
+// Never apply this isolated test override to a device/release package.
+if (gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') || it.toLowerCase().contains('assemble') || it.toLowerCase().contains('bundle') }) {
+    throw new GradleException('Canvas host override is forbidden for application builds.')
+}
+gradle.beforeProject { project ->
+    if (project.path == ':quest') project.pluginManager.withPlugin('com.android.application') {
+        project.androidComponents.finalizeDsl { dsl -> dsl.defaultConfig.minSdk = 28 }
+    }
+}

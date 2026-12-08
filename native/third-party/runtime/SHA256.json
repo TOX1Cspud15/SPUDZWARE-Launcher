@@ -1,0 +1,32 @@
+[
+  {
+    "file": "SPIRV-Cross.tar.gz",
+    "sha256": "1e79592b0a498ffb854f7d71e0d5811fcedb87a25201644bbf5dbba438e01264",
+    "bytes": 1965172
+  },
+  {
+    "file": "flat_hash_map.tar.gz",
+    "sha256": "ca84e3e5f5fa2c12939b2823e82bd7db90f2e9290dfd7f5c28bd45bbe4a9ee18",
+    "bytes": 23692
+  },
+  {
+    "file": "glslang.tar.gz",
+    "sha256": "c69d1d5b7c40024f001b7e82f93bb51cfe657d1357feed8a103609d8bdd177a5",
+    "bytes": 4305772
+  },
+  {
+    "file": "mobileglues-source.tar.gz",
+    "sha256": "b482e9dbff387a4eb8c1fd3e5705e11a4f80e40fc080849d7ce1273cb1e3dc65",
+    "bytes": 1437057
+  },
+  {
+    "file": "xxhash.tar.gz",
+    "sha256": "ff7015b5b7de6c9d92b287e5ad33646c58366984b1cd215c11746f347ecbbc86",
+    "bytes": 3934
+  },
+  {
+    "file": "lwjgl-source.zip",
+    "sha256": "defe97ec2c18fc86bc636b3b169e3bc2554ed548f0f837be81162dbcd8c4a2fb",
+    "bytes": 25001991
+  }
+]

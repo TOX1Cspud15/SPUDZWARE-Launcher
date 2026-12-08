@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.launcher.quest.QuestInstanceRenderTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-10T18:54:40" hostname="e85a29b33601" time="4.956">
+  <properties/>
+  <testcase name="creationPagesAndPerInstanceVrSettingsUseCurrentControllerDispatch" classname="net.spudzware.launcher.quest.QuestInstanceRenderTest" time="3.848"/>
+  <testcase name="homeShowsSelectedInstanceAndLargePlayThenActualInstancesRoute" classname="net.spudzware.launcher.quest.QuestInstanceRenderTest" time="0.331"/>
+  <testcase name="questModAndPackCardsRenderActualCachedProviderArtwork" classname="net.spudzware.launcher.quest.QuestInstanceRenderTest" time="0.268"/>
+  <testcase name="differentVersionsAndModsWorldsComfortRemainIsolatedAndSelectionPersists" classname="net.spudzware.launcher.quest.QuestInstanceRenderTest" time="0.047"/>
+  <testcase name="manualVersionRouteAndUnsupportedVersionCannotReplaceCurrentInstance" classname="net.spudzware.launcher.quest.QuestInstanceRenderTest" time="0.188"/>
+  <testcase name="productionManifestHasNoFictitiousVerifiedRuntimeAndPlayRequiresAccount" classname="net.spudzware.launcher.quest.QuestInstanceRenderTest" time="0.235"/>
+  <testcase name="preparationWithoutOwnershipNeverDownloadsOrCreatesRuntime" classname="net.spudzware.launcher.quest.QuestInstanceRenderTest" time="0.036"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

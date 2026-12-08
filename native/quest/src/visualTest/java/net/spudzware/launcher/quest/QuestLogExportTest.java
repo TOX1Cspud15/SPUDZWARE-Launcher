@@ -1,0 +1,19 @@
+package net.spudzware.launcher.quest;
+import android.app.*;import android.content.*;import android.content.pm.ProviderInfo;import android.database.Cursor;import android.net.Uri;import android.os.ParcelFileDescriptor;import org.junit.*;import org.junit.runner.RunWith;import org.robolectric.*;import org.robolectric.annotation.Config;import org.robolectric.shadows.ShadowContentResolver;import java.io.*;import java.nio.file.*;import java.util.concurrent.atomic.*;import static org.junit.Assert.*;
+/** Exercises production MediaStore export against a controlled Android provider, not a headset. */
+@RunWith(RobolectricTestRunner.class) @Config(sdk=29)
+public class QuestLogExportTest {
+ private static final class Downloads extends ContentProvider {
+  final File file;final boolean fail;int published,deleted;ContentValues inserted;
+  Downloads(File file,boolean fail){this.file=file;this.fail=fail;}
+  public boolean onCreate(){return true;}public String getType(Uri uri){return "application/zip";}
+  public Uri insert(Uri uri,ContentValues values){inserted=new ContentValues(values);return uri.buildUpon().appendPath("3").build();}
+  public ParcelFileDescriptor openFile(Uri uri,String mode)throws FileNotFoundException{return ParcelFileDescriptor.open(file,ParcelFileDescriptor.MODE_CREATE|ParcelFileDescriptor.MODE_TRUNCATE|ParcelFileDescriptor.MODE_WRITE_ONLY);}
+  public int update(Uri uri,ContentValues values,String selection,String[] args){if(fail)return 0;published=values.getAsInteger("is_pending")==0?1:0;return 1;}
+  public int delete(Uri uri,String selection,String[] args){deleted++;file.delete();return 1;}public Cursor query(Uri uri,String[] p,String s,String[] a,String order){return null;}
+ }
+ private Downloads provider(boolean fail)throws Exception{Downloads p=new Downloads(File.createTempFile("quest-public-export",".zip"),fail);ProviderInfo info=new ProviderInfo();info.authority="media";p.attachInfo(RuntimeEnvironment.getApplication(),info);ShadowContentResolver.registerProviderInternal("media",p);return p;}
+ private File source()throws Exception{File p=new File(Files.createTempDirectory("quest-export-test").toFile(),"SPUDZWARE-QUEST-LOGS-"+java.util.UUID.randomUUID()+".zip");try(java.util.zip.ZipOutputStream out=new java.util.zip.ZipOutputStream(new FileOutputStream(p))){out.putNextEntry(new java.util.zip.ZipEntry("runtime.log"));out.write("sanitized controlled export fixture".getBytes("UTF-8"));out.closeEntry();}return p;}
+ @Test public void publishedDownloadHasExactlyTheSourceBytesAndCorrectMimePath()throws Exception{Downloads downloads=provider(false);File source=source();Activity owner=Robolectric.buildActivity(Activity.class).setup().get();AtomicReference<String> status=new AtomicReference<>();QuestLogExport.deliver(owner,source,status::set);assertArrayEquals(Files.readAllBytes(source.toPath()),Files.readAllBytes(downloads.file.toPath()));assertEquals(1,downloads.published);assertEquals("application/zip",downloads.inserted.getAsString("mime_type"));assertEquals("Download/SPUDZWARE",downloads.inserted.getAsString("relative_path"));assertTrue(status.get().contains("exported"));assertEquals(0,downloads.deleted);}
+ @Test public void failedPublicationDeletesOnlyTheNewPartialAndFallsBackToGrantUri()throws Exception{Downloads downloads=provider(true);File source=source();Activity owner=Robolectric.buildActivity(Activity.class).setup().get();AtomicReference<String> status=new AtomicReference<>();QuestLogExport.deliver(owner,source,status::set);assertEquals(1,downloads.deleted);assertFalse(downloads.file.exists());assertTrue(source.isFile());assertTrue(status.get().contains("unavailable"));Intent chooser=Shadows.shadowOf(owner).getNextStartedActivity();assertNotNull(chooser);Intent send=chooser.getParcelableExtra(Intent.EXTRA_INTENT);assertEquals("application/zip",send.getType());assertTrue((send.getFlags()&Intent.FLAG_GRANT_READ_URI_PERMISSION)!=0);}
+}

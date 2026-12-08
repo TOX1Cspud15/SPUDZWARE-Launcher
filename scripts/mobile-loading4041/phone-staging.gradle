@@ -1,0 +1,40 @@
+import java.util.zip.ZipFile
+import java.security.MessageDigest
+def base=new File('D:/SPUDZWARE/New/Output/SPUDZWARE-ANDROID-4040-PURPLE-HOME-SIGNED.apk')
+def digest=MessageDigest.getInstance('SHA-256')
+base.withInputStream { input -> byte[] buffer=new byte[65536];int n;while((n=input.read(buffer))!=-1)digest.update(buffer,0,n) }
+assert digest.digest().encodeHex().toString()=='acb685902b06961e17d4f537ef431fb9eae847339ccde0b437e86172639fd0db'
+def buildRoot=new File('D:/SPUDZWARE/New/Build/mobile-hosting4020')
+gradle.beforeProject { p ->
+    p.layout.buildDirectory.set(new File(buildRoot,p.name))
+    p.tasks.configureEach { t ->
+        if(t.name.startsWith('configureCMake')||t.name.startsWith('buildCMake')||t.name.startsWith('externalNativeBuild')||t.name=='buildHostingRunner')t.enabled=false
+        if(p.name=='android'&&['mergeReleaseNativeLibs','stripReleaseDebugSymbols'].contains(t.name)){
+            t.inputs.file(base)
+            t.doLast {
+                def step=t.name=='mergeReleaseNativeLibs'?'merged_native_libs':'stripped_native_libs'
+                def output=new File(p.layout.buildDirectory.get().asFile,"intermediates/${step}/release/${t.name}/out/lib")
+                assert output.canonicalPath.startsWith(buildRoot.canonicalPath+File.separator)
+                int count=0
+                new ZipFile(base).withCloseable { zip -> zip.entries().each { entry ->
+                    if(!entry.directory&&entry.name.matches('lib/(arm64-v8a|x86_64)/[A-Za-z0-9_.+-]+\\.so')){
+                        def target=new File(output,entry.name.substring(4));target.parentFile.mkdirs()
+                        zip.getInputStream(entry).withCloseable { input -> target.withOutputStream { stream -> stream << input } };count++
+                    }
+                } }
+                assert count==36
+            }
+        }
+    }
+}
+gradle.projectsEvaluated { allprojects { p ->
+    // Freeze the phone's accepted Java bridges/catalog too; later Quest assets
+    // in the shared source do not belong in a launcher-only phone update.
+    if(p.name=='shared')p.android.sourceSets.main.assets.setSrcDirs([new File('D:/SPUDZWARE/New/Build/mobile-loading4041/baseline-assets')])
+    if(p.name=='android')p.android.sourceSets.main.assets.setSrcDirs([])
+    tasks.withType(Test).configureEach {
+    maxHeapSize='384m';maxParallelForks=1;forkEvery=1
+    systemProperty 'spudzware.content.evidence.dir','D:/SPUDZWARE/New/Reports/mobile-loading4041/screenshots'
+    systemProperty 'spudzware.evidence.dir','D:/SPUDZWARE/New/Reports/mobile-loading4041/screenshots'
+    systemProperty 'spudzware.current.evidence.dir','D:/SPUDZWARE/New/Reports/mobile-loading4041/screenshots'
+} } }

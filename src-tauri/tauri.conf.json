@@ -1,0 +1,81 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SPUDZWARE launcher",
+  "version": "1.1.15",
+  "identifier": "net.spudzware.launcher",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "SPUDZWARE launcher",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 640,
+        "decorations": false,
+        "backgroundColor": "#101014"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost 'self'; img-src 'self' asset: http://asset.localhost https://cdn.modrinth.com https://assets.modrinth.com data:; font-src 'self'; object-src 'none'; base-uri 'self'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPLOCALDATA/instances/**",
+          "$APPLOCALDATA/settings/home-artwork/*.png"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "category": "Game",
+    "shortDescription": "Minecraft. Mods. Modpacks. VR. One launcher.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false
+      },
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      }
+    },
+    "createUpdaterArtifacts": true,
+    "fileAssociations": [
+      {
+        "ext": [
+          "spw"
+        ],
+        "name": "SPUDZWARE Modpack",
+        "description": "SPUDZWARE instance setup",
+        "role": "Editor",
+        "mimeType": "application/vnd.spudzware.modpack"
+      }
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDdGMDM4OUI0N0E4ODE5Q0IKUldUTEdZaDZ0SWtEZjVqaVEwWmN3UWFQaFlwUVg1KzV4Sm52QzJFUklHV1J6TXM5N3M4STZ0czUK",
+      "endpoints": [
+        "https://api.spudzware.net/api/launcher/update/latest?channel=stable&platform=windows-x86_64&currentVersion={{current_version}}"
+      ],
+      "requireSignedVersion": true
+    }
+  }
+}

@@ -1,0 +1,24 @@
+// Generate an app-only overlay; shared assets and Android phone builds stay untouched.
+configurations { questSdlContextTool }
+dependencies { questSdlContextTool 'org.ow2.asm:asm-tree:9.9' }
+def repository = rootProject.projectDir.parentFile
+def generated = layout.buildDirectory.dir('generated/quest-sdl-context/assets')
+def compilePatch = tasks.register('compileQuestSdlContextPatch', JavaCompile) {
+    source new File(repository,'scripts/quest-sdl4088/QuestSdlContextPatch.java')
+    classpath = configurations.questSdlContextTool
+    destinationDirectory.set(layout.buildDirectory.dir('tools/quest-sdl-context'))
+    sourceCompatibility='17'; targetCompatibility='17'
+}
+def patchAssets = tasks.register('prepareQuestSdlContextAssets', JavaExec) {
+    dependsOn compilePatch
+    classpath = files(compilePatch.flatMap { it.destinationDirectory }) + configurations.questSdlContextTool
+    mainClass.set('QuestSdlContextPatch')
+    args repository.absolutePath, generated.get().asFile.absolutePath
+    inputs.file(new File(repository,'native/shared/src/main/assets/runtime/lwjgl34/android-lwjgl34.jar'))
+    inputs.file(new File(repository,'native/shared/src/main/assets/spudzware-runtime.json'))
+    inputs.file(new File(repository,'scripts/quest-sdl4088/QuestSdlContextPatch.java'))
+    outputs.dir(generated)
+    maxHeapSize='128m'
+}
+android.sourceSets.main.assets.srcDir(generated)
+tasks.named('preBuild').configure { dependsOn patchAssets }

@@ -1,0 +1,11 @@
+// Host fixture isolation only. Do not inject the build host's JVM options into Java child-process output.
+if (gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') || it.toLowerCase().contains('assemble') || it.toLowerCase().contains('bundle') }) {
+    throw new GradleException('Host test environment override is forbidden for application builds.')
+}
+gradle.allprojects { p ->
+    p.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+        def clean = new LinkedHashMap(environment)
+        clean.remove('JAVA_TOOL_OPTIONS')
+        setEnvironment(clean)
+    }
+}

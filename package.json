@@ -1,0 +1,46 @@
+{
+  "name": "spudzware-launcher",
+  "version": "1.1.15",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/verify_release_notes.mjs && tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "tauri": "tauri",
+    "desktop": "tauri dev",
+    "release": "tauri build",
+    "test:core": "cargo test -p launcher-core",
+    "inspect": "cargo run -p launcher-core -- inspect",
+    "test:ui": "npm run build && node tests/ui_smoke.mjs",
+    "test:stability": "node tests/ui_stability.mjs",
+    "test:hosting-ui": "node tests/ui_hosting.mjs",
+    "test:auth-ui": "node tests/ui_auth.mjs",
+    "test:token-pipe": "python3 tests/token_pipe_integration.py",
+    "test:serverpc-contract": "node tests/serverpc_contract.mjs",
+    "test:services-ui": "node tests/ui_services.mjs",
+    "test:packs-ui": "node tests/ui_packs.mjs",
+    "test:updater-ui": "node tests/ui_updater.mjs",
+    "test:microsoft-setup-ui": "node tests/ui_microsoft_setup.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.8.0",
+    "@tauri-apps/plugin-dialog": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.9.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "express": "^5.1.0",
+    "playwright": "^1.64.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0",
+    "ws": "^8.18.3"
+  }
+}

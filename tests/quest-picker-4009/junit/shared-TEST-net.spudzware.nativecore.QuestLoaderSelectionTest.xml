@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.spudzware.nativecore.QuestLoaderSelectionTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-10-10T18:52:51" hostname="e85a29b33601" time="0.009">
+  <properties/>
+  <testcase name="verifiedBundledRecipesRemainAvailableWhenOfficialFeedIsOffline" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.001"/>
+  <testcase name="sameCombinationRetainsIdentityAndDoesNotAliasMutableMetadata" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <testcase name="manualNeoForgeIsNeverSilentlyResetToFabric" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.001"/>
+  <testcase name="retainedNewerVerifiedRecipeIsNotDowngradedByAnIncompleteFeed" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <testcase name="mismatchedLoaderCannotDisplayVrReady" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <testcase name="availableLoadersComeFromRecipesAndOthersAreDisabled" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.001"/>
+  <testcase name="manifestSupportsIndependentRecipesForTwoLoadersOfOneVersion" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.001"/>
+  <testcase name="pendingAndBrokenUpdatesNeverEraseCompleteRetainedRecipe" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <testcase name="explicitPendingStatusParsesAndCannotBecomeAutomatic" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.001"/>
+  <testcase name="explicitLoaderChangeUsesNewUuidAndKeepsOriginalModsAndSettings" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <testcase name="brokenRecommendationCannotHideAnAvailableDifferentLoader" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <testcase name="duplicateRecipePairFailsButDifferentLoaderIsNotDuplicate" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <testcase name="changingVersionRecalculatesTheLoaderMatrix" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.001"/>
+  <testcase name="invalidLoaderModeCannotBePersisted" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <testcase name="manualLoaderPreventsBackgroundAutomaticReplacement" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.001"/>
+  <testcase name="pickerPlacesAvailableCandidatesBeforePendingOfficialVersions" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <testcase name="experimentalRecommendationCannotDisplaceVerifiedLoader" classname="net.spudzware.nativecore.QuestLoaderSelectionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

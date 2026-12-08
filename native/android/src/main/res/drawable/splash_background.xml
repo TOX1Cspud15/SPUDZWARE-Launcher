@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="#0B0912"/></shape></item>
+    <item android:gravity="center" android:width="128dp" android:height="128dp" android:drawable="@drawable/spudzware_brand_mark" />
+</layer-list>

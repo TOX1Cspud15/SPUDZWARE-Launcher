@@ -1,0 +1,47 @@
+// Scene-only candidate. Freeze all 4110 game content and preserve original ART entry.
+def buildRoot=new File('D:/SPUDZWARE/New/Build/quest-living4111/launcher')
+def frozen=new File('D:/SPUDZWARE/New/Build/quest-living4111/frozen-libs')
+def assets=new File('D:/SPUDZWARE/New/Build/quest-living4111/assets')
+def originalActivity=new File('D:/SPUDZWARE/New/Build/quest-living4111/shared-runtime/net/spudzware/nativecore/runtime/RuntimeGameActivity.java')
+gradle.beforeProject { p ->
+    p.layout.buildDirectory.set(new File(buildRoot,p.name))
+    p.tasks.configureEach { task ->
+        if(task.name.startsWith('configureCMake')||task.name.startsWith('buildCMake')||task.name.startsWith('externalNativeBuild'))task.enabled=false
+        if(p.name=='quest'&&['mergeReleaseNativeLibs','stripReleaseDebugSymbols'].contains(task.name)){
+            task.inputs.dir(frozen)
+            task.doLast {
+                def stage=task.name=='mergeReleaseNativeLibs'?'merged_native_libs':'stripped_native_libs'
+                def output=new File(p.layout.buildDirectory.get().asFile,"intermediates/${stage}/release/${task.name}/out/lib")
+                assert output.canonicalPath.startsWith(buildRoot.canonicalPath+File.separator)
+                def names=[] as Set
+                frozen.eachFileRecurse(groovy.io.FileType.FILES){ file -> names.add(frozen.toPath().relativize(file.toPath()).toString()) }
+                assert names.size()==20
+                if(output.isDirectory())output.eachFileRecurse(groovy.io.FileType.FILES){ file -> if(!names.contains(output.toPath().relativize(file.toPath()).toString()))file.delete() }
+                p.copy {from frozen;into output}
+            }
+        }
+    }
+}
+gradle.projectsEvaluated {
+    // Add the frozen source after AGP has finished configuring its Java input.
+    def shared=gradle.rootProject.project(':shared')
+    shared.tasks.named('compileReleaseJavaWithJavac').configure { task ->
+        def active=new File(shared.projectDir,'src/main/java/net/spudzware/nativecore/runtime/RuntimeGameActivity.java').canonicalPath
+        task.exclude {element -> element.file.canonicalPath==active}
+        task.source(originalActivity)
+        task.inputs.file(originalActivity)
+        task.doFirst {assert task.source.files.any {it.canonicalPath==originalActivity.canonicalPath}}
+    }
+    gradle.rootProject.project(':shared').android.sourceSets.main.assets.setSrcDirs([assets])
+    gradle.rootProject.project(':quest').android.sourceSets.main.assets.setSrcDirs([])
+    allprojects {p -> p.tasks.withType(Test).configureEach {
+        maxHeapSize='384m';maxParallelForks=1;forkEvery=1
+        systemProperty 'spudzware.evidence.dir','D:/SPUDZWARE/New/Reports/quest-living4111'
+        systemProperty 'spudzware.current.evidence.dir','D:/SPUDZWARE/New/Reports/quest-living4111'
+    }}
+    gradle.rootProject.project(':quest').tasks.withType(Test).configureEach {
+        systemProperty 'spudzware.visual.baseline.classes','D:/SPUDZWARE/New/Build/release4082/original4065-classes'
+        systemProperty 'spudzware.visual.current.classes',new File(buildRoot,'quest/intermediates/javac/release/compileReleaseJavaWithJavac/classes').absolutePath
+        systemProperty 'spudzware.visual.shared.classes',new File(buildRoot,'shared/intermediates/javac/release/compileReleaseJavaWithJavac/classes').absolutePath
+    }
+}

@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>SPUDZWARE Quest source preview — not a headset capture</title>
+<style>html,body{margin:0;background:#09090f;overflow:hidden;color:#f5f3fb;font-family:Arial,sans-serif}#scene{display:block;width:100vw;height:100vh}#panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58vw;max-width:1100px}#label{position:absolute;left:20px;top:18px;font:11px Arial;letter-spacing:1.4px;color:#cec0e7;background:#111018dd;padding:10px 13px;border:1px solid #ffffff15;border-radius:7px}#note{position:absolute;bottom:18px;left:20px;font:11px Arial;color:#b8aec9}</style>
+<canvas id="scene"></canvas><canvas id="panel" width="1280" height="720"></canvas>
+<div id="label">QUEST SOURCE PREVIEW · NOT A HEADSET CAPTURE</div><div id="note">Actual 4,006-triangle source mesh and fog shader. Panel coordinates from QuestActivity; browser text rendering is approximate. No account or VR runtime.</div>
+<script>
+const canvas=document.querySelector('#scene'),panel=document.querySelector('#panel'),c=panel.getContext('2d');
+const WHITE='#f5f3fb',MUTED='#afa8c1',VIOLET='#a78bfa';
+function round(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
+function text(v,x,y,size,color=WHITE){c.fillStyle=color;c.font=`${size>=32?'500':'400'} ${size}px Arial`;c.fillText(v,x,y);}
+function limit(v,x,y,size,color,width){c.font=`${size}px Arial`;while(v.length>3&&c.measureText(v).width>width)v=v.slice(0,-2)+'…';text(v,x,y,size,color);}
+function glass(x,y,w,h){let g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'rgba(27,24,39,.95)');g.addColorStop(1,'rgba(13,12,21,.925)');c.fillStyle=g;round(x,y,w,h,26);c.fill();c.lineWidth=2;c.strokeStyle='rgba(117,99,150,.49)';round(x+1,y+1,w-2,h-2,25);c.stroke();}
+function button(label,x,y,w,h,primary=false){let g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,primary?'#7c4de5':'rgba(37,32,51,.955)');g.addColorStop(1,primary?'#6439b4':'rgba(26,23,37,.955)');c.fillStyle=g;round(x,y,w,h,18);c.fill();c.lineWidth=2;c.strokeStyle=primary?'#c391ff':'#4d366c';round(x+1,y+1,w-2,h-2,17);c.stroke();let s=primary?34:26;c.font=`500 ${s}px Arial`;text(label,x+(w-c.measureText(label).width)/2,y+h/2+s*.35,s);}
+function page(name='Home'){
+ c.clearRect(0,0,1280,720);glass(40,24,1200,120);text('◈',72,103,66,VIOLET);text('SPUDZWARE',162,80,35);text('YOUR WORLD. YOUR WAY.',166,113,16,VIOLET);if(name!=='Home')text(name,440,76,23);text('Connect Minecraft',440,113,20,MUTED);
+ if(name==='Home'){
+  glass(58,166,1164,128);text('Choose a Minecraft profile',88,212,36);limit('No instance selected · VR game support unavailable',88,255,20,MUTED,470);button('CHANGE VERSION',938,181,256,92);limit('Java verification required',608,255,20,MUTED,310);
+  button('PLAY MINECRAFT',58,314,1164,100,true);button('MODS',58,432,570,64);button('MODPACKS',652,432,570,64);button('SERVERS',58,514,570,64);button('INSTANCES',652,514,570,64);button('ACCOUNT',708,52,314,64);button('⚙',1050,52,172,64);
+ }else if(name==='Account'){
+  glass(58,166,1164,192);text('SPUDZWARE ACCOUNT',88,210,30);text('Not linked',88,252,24,MUTED);button('LINK YOUR SPUDZWARE ACCOUNT',88,275,1096,64,true);glass(58,378,1164,198);text('MICROSOFT / MINECRAFT',88,420,30);text('Connect Minecraft',88,456,26);text('Verification incomplete',638,454,22,MUTED);button('CONNECT MICROSOFT',88,501,1096,64,true);button('BACK',1040,52,182,64);
+ }else if(name==='VR Versions'){
+  glass(58,166,1164,406);text('SELECT MINECRAFT VR VERSION',88,210,32);button('USE LATEST VR COMPATIBLE',88,239,1096,80,true);text('No verified Quest VR runtime is installed.',88,368,28);text('Current Minecraft and Vivecraft releases are checked.',88,418,25,MUTED);text('No unsupported version will be selected or launched.',88,453,25,MUTED);text('Metadata not refreshed',88,555,18,MUTED);button('REFRESH',676,52,328,64);button('BACK',1040,52,182,64);
+ }else{
+  glass(58,166,1164,406);text('MOD MANAGER',88,212,30);button('SEARCH',676,52,158,64);button('INSTALLED',848,52,172,64);text('Select an instance before downloading · fabric · Native compatibility unverified',88,250,20,MUTED);text('No matching results. Change search, version/profile or loader.',88,321,24,MUTED);button('LOADER FILTER',88,510,382,54);button('PREVIOUS',486,510,328,54);button('NEXT',830,510,354,54);text('Page 1 · 12 results per page (thumbstick scroll)',88,594,18,MUTED);button('BACK',1040,52,182,64);
+ }
+ text('AIM + TRIGGER · RELEASE TO SELECT     THUMBSTICK · NAVIGATE / SCROLL     B / MENU · BACK',65,697,16,MUTED);
+}
+window.previewPage=page;
+(async()=>{
+const mesh=await(await fetch('./quest-environment.json')).json();const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});if(!gl)throw Error('WebGL2 unavailable');
+canvas.width=innerWidth;canvas.height=innerHeight;
+function shader(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+let program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0) in vec3 p;layout(location=1) in vec3 rgb;uniform mat4 vp;uniform vec3 eye;out vec3 color;out float fogDistance;out vec3 world;void main(){gl_Position=vp*vec4(p,1.0);color=rgb;world=p;fogDistance=length(p-eye);}`));
+gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision mediump float;in vec3 color;in float fogDistance;in vec3 world;uniform float fogAmount;uniform float water;uniform float clock;out vec4 outputColor;void main(){float fog=fogAmount*smoothstep(9.0,38.0,fogDistance);vec3 shade=color+water*.009*sin(world.z*.8+clock*.12);outputColor=vec4(mix(shade,vec3(.13,.075,.20),fog),1.0);}`));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh.vertices),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+const f=1/Math.tan(70*Math.PI/360),aspect=canvas.width/canvas.height,near=.05,far=100;
+const vp=new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]);
+gl.uniformMatrix4fv(gl.getUniformLocation(program,'vp'),false,vp);gl.uniform3f(gl.getUniformLocation(program,'eye'),0,0,0);gl.uniform1f(gl.getUniformLocation(program,'clock'),32);gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(.13,.075,.20,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+const fog=gl.getUniformLocation(program,'fogAmount'),water=gl.getUniformLocation(program,'water');gl.disable(gl.DEPTH_TEST);gl.uniform1f(fog,0);gl.uniform1f(water,0);gl.drawArrays(gl.TRIANGLES,0,mesh.skyCount);gl.enable(gl.DEPTH_TEST);gl.uniform1f(fog,1);gl.drawArrays(gl.TRIANGLES,mesh.skyCount,mesh.landCount);gl.uniform1f(water,1);gl.drawArrays(gl.TRIANGLES,mesh.skyCount+mesh.landCount,mesh.waterCount);
+page();window.__PREVIEW_READY__=true;
+})().catch(e=>{document.querySelector('#note').textContent=e.message;window.__PREVIEW_ERROR__=e.message;});
+</script></html>
